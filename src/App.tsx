@@ -142,10 +142,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [searchOpen]);
 
+  const normalizedRawPath = (locationUrl.pathname || '/').replace(/\/{2,}/g, '/');
+  const trimmedPath =
+    normalizedRawPath.length > 1
+      ? normalizedRawPath.replace(/\/+$/, '')
+      : normalizedRawPath;
   const cleanPath =
-    locationUrl.pathname.length > 1
-      ? locationUrl.pathname.replace(/\/+$/, '')
-      : locationUrl.pathname;
+    trimmedPath.toLowerCase() === '/index.html' ? '/' : trimmedPath.toLowerCase();
 
   const renderPage = () => {
     if (cleanPath === '/' || cleanPath === '') {

@@ -7,6 +7,11 @@ import { writeSeoFiles } from './scripts/seoGenerator';
 
 export default defineConfig(() => {
   return {
+    base: '/',
+    build: {
+      outDir: 'dist',
+      emptyOutDir: true,
+    },
     plugins: [
       react(),
       tailwindcss(),
