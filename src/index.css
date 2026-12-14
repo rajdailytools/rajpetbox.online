@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-emerald-brand: #047857;
+  --color-forest-deep: #064E3B;
+  --color-aqua-fresh: #2DD4BF;
+  --color-mint-soft: #A7F3D0;
+  --color-champagne: #E9D5A3;
+  --color-cream: #FFFDF5;
+  --color-canvas-light: #F5FAF8;
+  --color-canvas-dark: #091A16;
+  --color-surface-dark: #0F2721;
+  --color-ink-primary: #16332B;
+  --color-ink-secondary: #64756E;
+  --color-border-light: #DCEAE4;
+  --color-border-dark: #1C3E34;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-gradient-text {
+  background: linear-gradient(120deg, #047857 0%, #0D9488 55%, #B89347 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .hero-gradient-text {
+  background: linear-gradient(120deg, #34D399 0%, #2DD4BF 55%, #E9D5A3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #2DD4BF;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "RajPetBox",
+  "description": "Free Pet Care Calculators & Tools — Happier Pets. Smarter Care. A RajToolBox Network Website founded by Raj Singh Sengar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
