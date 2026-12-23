@@ -1,118 +1,185 @@
 import React from 'react';
 import {
-  Dog,
-  Cat,
   Activity,
-  Flame,
-  Droplets,
-  Utensils,
-  UtensilsCrossed,
-  Clock,
-  TrendingUp,
-  Sparkles,
-  Scale,
-  Wallet,
+  Baby,
+  Bath,
+  Bone,
   Calculator,
-  Home,
-  ShieldCheck,
-  Pill,
-  Luggage,
+  CalendarClock,
+  Cat,
+  ClipboardList,
+  Clock,
+  Cookie,
+  Dog,
+  Droplets,
+  Dumbbell,
+  Flame,
+  Footprints,
+  Heart,
   HeartPulse,
-  CalendarCheck,
+  Home,
+  Luggage,
+  NotebookPen,
   PawPrint,
+  Pill,
+  Rabbit,
+  Receipt,
+  Scale,
+  Scissors,
+  ShieldCheck,
+  ShieldPlus,
+  Sparkles,
+  Stethoscope,
+  Target,
+  Utensils,
+  Wallet,
 } from 'lucide-react';
 
-export function BrandLogoMark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
-  const dims =
-    size === 'sm' ? 'h-8 w-8 rounded-lg' : size === 'lg' ? 'h-11 w-11 rounded-2xl' : 'h-9 w-9 rounded-xl';
+export function BrandLogoMark({
+  size = 38,
+  className = '',
+}: {
+  size?: number;
+  className?: string;
+}) {
   return (
-    <span
-      className={`${dims} inline-flex items-center justify-center bg-gradient-to-br from-[#047857] to-[#064E3B] text-white shadow-sm shrink-0 relative overflow-hidden`}
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`shrink-0 ${className}`}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none">
-        {/* Stylized Pet Care Toolbox matching RajToolBox emblem geometry */}
-        <path
-          d="M12 9V7.5C12 6.67 12.67 6 13.5 6H18.5C19.33 6 20 6.67 20 7.5V9"
-          stroke="#E9D5A3"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <rect
-          x="5.5"
-          y="9.5"
-          width="21"
-          height="16.5"
-          rx="4"
-          fill="#FFFFFF"
-          fillOpacity="0.96"
-        />
-        {/* Clean Paw emblem centered inside the box */}
-        <circle cx="12.2" cy="15.3" r="1.35" fill="#047857" />
-        <circle cx="16" cy="13.9" r="1.45" fill="#047857" />
-        <circle cx="19.8" cy="15.3" r="1.35" fill="#047857" />
-        <path
-          d="M16 17.2C14.1 17.2 12.6 18.7 12.6 20.3C12.6 21.4 13.5 22 14.5 22C15.1 22 15.5 21.8 16 21.8C16.5 21.8 16.9 22 17.5 22C18.5 22 19.4 21.4 19.4 20.3C19.4 18.7 17.9 17.2 16 17.2Z"
-          fill="#064E3B"
-        />
-        <rect x="13" y="9" width="6" height="2" rx="1" fill="#E9D5A3" />
-      </svg>
-    </span>
+      <defs>
+        <linearGradient id="rpbMauveGrad" x1="8" y1="6" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#A64D91" />
+          <stop offset="52%" stopColor="#8B2F72" />
+          <stop offset="100%" stopColor="#581C4D" />
+        </linearGradient>
+      </defs>
+      {/* Cute rounded paw emblem matching reference mauve aesthetic */}
+      <ellipse cx="14" cy="18" rx="4.5" ry="6" transform="rotate(-18 14 18)" fill="url(#rpbMauveGrad)" />
+      <ellipse cx="21.5" cy="11.5" rx="4.4" ry="6" transform="rotate(-5 21.5 11.5)" fill="url(#rpbMauveGrad)" />
+      <ellipse cx="30" cy="13" rx="4.3" ry="5.8" transform="rotate(10 30 13)" fill="url(#rpbMauveGrad)" />
+      <ellipse cx="36" cy="21" rx="4.2" ry="5.5" transform="rotate(26 36 21)" fill="url(#rpbMauveGrad)" />
+      <path
+        d="M24.2 21.5C18.6 21.5 13 26.8 13.5 32.8C13.9 37.3 17.6 39.2 20.8 38.4C22.4 38 23.3 37.2 24.4 37.2C25.5 37.2 26.4 38 28.2 38.4C31.3 39.1 35 37 35.1 32.3C35.2 26.5 29.9 21.5 24.2 21.5Z"
+        fill="url(#rpbMauveGrad)"
+      />
+      <path
+        d="M24.2 27.6C23.5 26.4 21.8 25.9 20.5 26.8C19.3 27.7 19.3 29.6 20.5 30.8L24.2 34.1L27.9 30.8C29.1 29.6 29.1 27.7 27.9 26.8C26.6 25.9 24.9 26.4 24.2 27.6Z"
+        fill="#FCE7F3"
+        fillOpacity="0.92"
+      />
+    </svg>
   );
 }
 
-export function BrandWordmark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
-  const textClass =
-    size === 'lg' ? 'text-2xl' : size === 'sm' ? 'text-base' : 'text-lg sm:text-xl';
+export function BrandWordmark({
+  compact = false,
+  className = '',
+}: {
+  compact?: boolean;
+  className?: string;
+}) {
   return (
-    <span className={`font-display font-extrabold tracking-tight whitespace-nowrap shrink-0 ${textClass}`}>
-      <span className="text-[#16332B] dark:text-[#ECFDF5]">Raj</span>
-      <span className="text-[#047857] dark:text-[#2DD4BF]">PetBox</span>
+    <span className={`inline-flex flex-col items-start leading-none ${className}`}>
+      <span
+        className={`font-display font-extrabold tracking-tight text-[#581C4D] ${
+          compact ? 'text-[1.12rem] sm:text-xl' : 'text-[1.22rem] sm:text-[1.45rem]'
+        }`}
+      >
+        Raj<span className="text-[#8B2F72]">Pet</span>Box
+      </span>
+      {!compact && (
+        <span className="hidden sm:block text-[9.5px] font-bold tracking-[0.14em] uppercase text-[#8B2F72]/80 mt-0.5 whitespace-nowrap">
+          Smart Pet Care. Happier Pets.
+        </span>
+      )}
     </span>
   );
 }
 
-export function PetIcon({ name, className = 'h-5 w-5' }: { name: string; className?: string }) {
+export function PetIcon({
+  name,
+  className = 'w-5 h-5',
+  strokeWidth = 2,
+}: {
+  name: string;
+  className?: string;
+  strokeWidth?: number;
+}) {
+  const props = { className, strokeWidth, 'aria-hidden': true as const };
+
   switch (name) {
     case 'dog':
-      return <Dog className={className} />;
+      return <Dog {...props} />;
     case 'cat':
-      return <Cat className={className} />;
-    case 'activity':
-      return <Activity className={className} />;
-    case 'flame':
-      return <Flame className={className} />;
-    case 'droplets':
-      return <Droplets className={className} />;
-    case 'utensils':
-      return <Utensils className={className} />;
-    case 'utensils-crossed':
-      return <UtensilsCrossed className={className} />;
-    case 'clock':
-      return <Clock className={className} />;
-    case 'trending-up':
-      return <TrendingUp className={className} />;
-    case 'sparkles':
-      return <Sparkles className={className} />;
-    case 'scale':
-      return <Scale className={className} />;
-    case 'wallet':
-      return <Wallet className={className} />;
-    case 'calculator':
-      return <Calculator className={className} />;
-    case 'home':
-      return <Home className={className} />;
-    case 'shield-check':
-      return <ShieldCheck className={className} />;
-    case 'pill':
-      return <Pill className={className} />;
-    case 'luggage':
-      return <Luggage className={className} />;
+      return <Cat {...props} />;
+    case 'rabbit':
+      return <Rabbit {...props} />;
     case 'heart-pulse':
-      return <HeartPulse className={className} />;
-    case 'calendar-check':
-      return <CalendarCheck className={className} />;
+      return <HeartPulse {...props} />;
+    case 'scale':
+      return <Scale {...props} />;
+    case 'clock':
+      return <Clock {...props} />;
+    case 'utensils':
+      return <Utensils {...props} />;
+    case 'calendar-clock':
+      return <CalendarClock {...props} />;
+    case 'scissors':
+      return <Scissors {...props} />;
+    case 'shield-check':
+      return <ShieldCheck {...props} />;
+    case 'footprints':
+      return <Footprints {...props} />;
+    case 'baby':
+      return <Baby {...props} />;
+    case 'wallet':
+      return <Wallet {...props} />;
+    case 'home':
+      return <Home {...props} />;
+    case 'clipboard-list':
+      return <ClipboardList {...props} />;
+    case 'pill':
+      return <Pill {...props} />;
+    case 'notebook-pen':
+      return <NotebookPen {...props} />;
+    case 'stethoscope':
+      return <Stethoscope {...props} />;
+    case 'bone':
+      return <Bone {...props} />;
+    case 'sparkles':
+      return <Sparkles {...props} />;
+    case 'heart':
+      return <Heart {...props} />;
+    case 'flame':
+      return <Flame {...props} />;
+    case 'receipt':
+      return <Receipt {...props} />;
+    case 'droplets':
+      return <Droplets {...props} />;
+    case 'cookie':
+      return <Cookie {...props} />;
+    case 'bath':
+      return <Bath {...props} />;
+    case 'dumbbell':
+      return <Dumbbell {...props} />;
+    case 'activity':
+      return <Activity {...props} />;
+    case 'target':
+      return <Target {...props} />;
+    case 'calculator':
+      return <Calculator {...props} />;
+    case 'shield-plus':
+      return <ShieldPlus {...props} />;
+    case 'luggage':
+      return <Luggage {...props} />;
+    case 'paw-print':
     default:
-      return <PawPrint className={className} />;
+      return <PawPrint {...props} />;
   }
 }

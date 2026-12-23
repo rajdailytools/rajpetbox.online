@@ -1,68 +1,119 @@
 import React from 'react';
 import { ToolId } from '../../data/tools';
+import { CurrencyCode, WeightUnit } from '../../utils/petCalculations';
 import {
-  DogAgeCalculator,
-  CatAgeCalculator,
-  PetBcsEstimator,
-  DogCalorieCalculator,
-  CatCalorieCalculator,
-  PetWaterIntakeEstimator,
-} from './HealthNutritionTools';
+  PetHealthRecordOrganizer,
+  PetVaccinationTracker,
+  PetMedicationSchedulePlanner,
+  PetSymptomJournal,
+  PetVetVisitPlanner,
+} from './PetHealthSuite';
 import {
-  DogFoodQuantityCalculator,
-  CatFoodQuantityCalculator,
-  PetFeedingSchedulePlanner,
-  PuppyGrowthTracker,
-  KittenGrowthTracker,
-  PetWeightTracker,
-} from './CarePlanningTools';
+  DogAgeTool,
+  DogFoodTool,
+  DogWeightTrackerTool,
+  DogPregnancyTool,
+  DogWalkingPlannerTool,
+  CatAgeTool,
+  CatFoodTool,
+  CatWeightTrackerTool,
+  CatLitterCostTool,
+  CatCarePlannerTool,
+} from './DogCatSuite';
 import {
-  MonthlyPetExpenseCalculator,
-  AnnualPetCostCalculator,
-  PetAdoptionBudgetCalculator,
-  PetVaccinationPlanner,
-  PetMedicationReminder,
-  PetTravelChecklistGenerator,
-} from './ExpenseManagementTools';
+  PetCalorieTool,
+  PetFeedingScheduleTool,
+  PetFoodCostTool,
+  PetWaterTool,
+  PetTreatTool,
+  PetGroomingTool,
+  PetBathingTool,
+  PetExerciseTool,
+  PetActivityTrackerTool,
+  PetWeightGoalTool,
+  PetMonthlyBudgetTool,
+  PetAnnualExpenseTool,
+  PetAdoptionCostTool,
+  PetInsuranceBudgetTool,
+  PetTravelChecklistTool,
+} from './NutritionGroomingFinanceSuite';
 
-export function ToolRenderer({ toolId }: { toolId: ToolId }) {
+export function ToolRenderer({
+  toolId,
+  defaultCurrency = 'USD',
+  defaultWeightUnit = 'kg',
+}: {
+  toolId: ToolId;
+  defaultCurrency?: CurrencyCode;
+  defaultWeightUnit?: WeightUnit;
+}) {
   switch (toolId) {
+    // 1–5 Pet Health
+    case 'pet-health-record-organizer':
+      return <PetHealthRecordOrganizer />;
+    case 'pet-vaccination-tracker':
+      return <PetVaccinationTracker />;
+    case 'pet-medication-schedule-planner':
+      return <PetMedicationSchedulePlanner />;
+    case 'pet-symptom-journal':
+      return <PetSymptomJournal />;
+    case 'pet-vet-visit-planner':
+      return <PetVetVisitPlanner />;
+    // 6–10 Dog Tools
     case 'dog-age-calculator':
-      return <DogAgeCalculator />;
+      return <DogAgeTool />;
+    case 'dog-food-calculator':
+      return <DogFoodTool />;
+    case 'dog-weight-tracker':
+      return <DogWeightTrackerTool defaultUnit={defaultWeightUnit} />;
+    case 'dog-pregnancy-calculator':
+      return <DogPregnancyTool />;
+    case 'dog-walking-planner':
+      return <DogWalkingPlannerTool />;
+    // 11–15 Cat Tools
     case 'cat-age-calculator':
-      return <CatAgeCalculator />;
-    case 'pet-bmi-body-condition-estimator':
-      return <PetBcsEstimator />;
-    case 'dog-daily-calorie-calculator':
-      return <DogCalorieCalculator />;
-    case 'cat-daily-calorie-calculator':
-      return <CatCalorieCalculator />;
-    case 'pet-water-intake-estimator':
-      return <PetWaterIntakeEstimator />;
-    case 'dog-food-quantity-calculator':
-      return <DogFoodQuantityCalculator />;
-    case 'cat-food-quantity-calculator':
-      return <CatFoodQuantityCalculator />;
+      return <CatAgeTool />;
+    case 'cat-food-calculator':
+      return <CatFoodTool />;
+    case 'cat-weight-tracker':
+      return <CatWeightTrackerTool defaultUnit={defaultWeightUnit} />;
+    case 'cat-litter-cost-calculator':
+      return <CatLitterCostTool defaultCurrency={defaultCurrency} />;
+    case 'cat-care-planner':
+      return <CatCarePlannerTool />;
+    // 16–20 Nutrition & Feeding
+    case 'pet-calorie-calculator':
+      return <PetCalorieTool defaultUnit={defaultWeightUnit} />;
     case 'pet-feeding-schedule-planner':
-      return <PetFeedingSchedulePlanner />;
-    case 'puppy-growth-tracker':
-      return <PuppyGrowthTracker />;
-    case 'kitten-growth-tracker':
-      return <KittenGrowthTracker />;
-    case 'pet-weight-tracker':
-      return <PetWeightTracker />;
-    case 'monthly-pet-expense-calculator':
-      return <MonthlyPetExpenseCalculator />;
-    case 'annual-pet-care-cost-calculator':
-      return <AnnualPetCostCalculator />;
-    case 'pet-adoption-budget-calculator':
-      return <PetAdoptionBudgetCalculator />;
-    case 'pet-vaccination-schedule-planner':
-      return <PetVaccinationPlanner />;
-    case 'pet-medication-schedule-reminder':
-      return <PetMedicationReminder />;
-    case 'pet-travel-checklist-generator':
-      return <PetTravelChecklistGenerator />;
+      return <PetFeedingScheduleTool />;
+    case 'pet-food-cost-calculator':
+      return <PetFoodCostTool defaultCurrency={defaultCurrency} />;
+    case 'pet-water-intake-estimator':
+      return <PetWaterTool defaultUnit={defaultWeightUnit} />;
+    case 'pet-treat-portion-calculator':
+      return <PetTreatTool />;
+    // 21–25 Grooming & Activity
+    case 'pet-grooming-schedule-planner':
+      return <PetGroomingTool />;
+    case 'pet-bathing-schedule-planner':
+      return <PetBathingTool />;
+    case 'pet-exercise-planner':
+      return <PetExerciseTool />;
+    case 'pet-activity-tracker':
+      return <PetActivityTrackerTool />;
+    case 'pet-weight-goal-tracker':
+      return <PetWeightGoalTool defaultUnit={defaultWeightUnit} />;
+    // 26–30 Finance & Planning
+    case 'pet-monthly-budget-calculator':
+      return <PetMonthlyBudgetTool defaultCurrency={defaultCurrency} />;
+    case 'pet-annual-expense-calculator':
+      return <PetAnnualExpenseTool defaultCurrency={defaultCurrency} />;
+    case 'pet-adoption-cost-calculator':
+      return <PetAdoptionCostTool defaultCurrency={defaultCurrency} />;
+    case 'pet-insurance-budget-estimator':
+      return <PetInsuranceBudgetTool defaultCurrency={defaultCurrency} />;
+    case 'pet-travel-checklist-planner':
+      return <PetTravelChecklistTool />;
     default:
       return null;
   }

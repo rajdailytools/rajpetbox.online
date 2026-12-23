@@ -2,35 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RajPetBox – Free Pet Care Calculators &amp; Tools | Happier Pets. Smarter Care.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>RajPetBox – Smart Pet Care Tools Platform | Happier Pets</title>
     <meta
       name="description"
-      content="Free, privacy-first pet care calculators and planning tools for dogs and cats. Calculate pet age, daily calories, water intake, food portions, growth, and care budgets."
+      content="All-in-one free pet care tools platform. Calculate, plan and manage your pet's health, diet, weight, age, grooming, costs and daily care — all in one place."
     />
     <meta name="author" content="Raj Singh Sengar" />
-    <meta name="theme-color" content="#047857" />
+    <meta name="theme-color" content="#8B2F72" />
     <link rel="canonical" href="https://rajpetbox.online/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="RajPetBox" />
     <meta property="og:url" content="https://rajpetbox.online/" />
-    <meta property="og:title" content="RajPetBox – Free Pet Care Calculators &amp; Tools" />
+    <meta property="og:title" content="RajPetBox – Smart Pet Care Tools Platform" />
     <meta
       property="og:description"
-      content="Helpful client-side pet care calculators and planners for responsible dog and cat ownership. A RajToolBox Network website founded by Raj Singh Sengar."
+      content="30 free interactive calculators, trackers and planners for dogs, cats and small pets. Smart Pet Care. Happier Pets. A RajToolBox Network platform."
     />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RajPetBox – Free Pet Care Calculators &amp; Tools" />
+    <meta name="twitter:title" content="RajPetBox – Smart Pet Care Tools Platform" />
     <meta
       name="twitter:description"
-      content="Helpful client-side pet care calculators and planners for responsible dog and cat ownership. Happier Pets. Smarter Care."
+      content="Calculate, plan and manage your pet's health, diet, weight, age, grooming and daily care — all in one place."
     />
 
-    <!-- Google Fonts: Plus Jakarta Sans (Display/UI), DM Sans (Body), JetBrains Mono (Tabular Data) -->
+    <!-- Google Fonts: Plus Jakarta Sans (Display), DM Sans (Body), JetBrains Mono (Numbers) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,20 +38,21 @@
       rel="stylesheet"
     />
 
-    <!-- Prevent dark-mode flash on load -->
+    <!-- Keep light theme strictly default; support optional soft-pastel appearance toggle -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('rajpetbox_theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
-            document.documentElement.classList.add('dark');
+          var tone = localStorage.getItem('rajpetbox_appearance');
+          if (tone === 'pastel') {
+            document.documentElement.setAttribute('data-appearance', 'pastel');
+          } else {
+            document.documentElement.setAttribute('data-appearance', 'bright');
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#F5FAF8] text-[#16332B] dark:bg-[#091A16] dark:text-[#ECFDF5] antialiased selection:bg-[#A7F3D0] selection:text-[#064E3B]">
+  <body class="bg-[#FFFAFD] text-[#241525] antialiased selection:bg-[#FCE7F3] selection:text-[#581C4D]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

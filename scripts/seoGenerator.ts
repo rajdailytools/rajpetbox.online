@@ -1,8 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { CATEGORIES } from '../src/data/categories.ts';
+import { COUNTRIES } from '../src/data/countries.ts';
 import { getPublishedTools } from '../src/data/tools.ts';
-import { getPublishedArticles } from '../src/data/articles.ts';
 
 const SITE_URL = 'https://rajpetbox.online';
 
@@ -17,37 +17,45 @@ export function buildSitemapXml(): string {
   const seen = new Set<string>();
   const entries: SitemapEntry[] = [];
 
-  const add = (routePath: string, changefreq: SitemapEntry['changefreq'], priority: string) => {
-    const clean = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
+  const add = (
+    routePath: string,
+    changefreq: SitemapEntry['changefreq'],
+    priority: string,
+    keepTrailingSlash = false
+  ) => {
+    const clean =
+      routePath === '/'
+        ? '/'
+        : keepTrailingSlash
+        ? `${routePath.replace(/\/+$/, '')}/`
+        : routePath.replace(/\/+$/, '');
     const fullUrl = `${SITE_URL}${clean}`;
     if (seen.has(fullUrl)) return;
     seen.add(fullUrl);
     entries.push({ loc: fullUrl, changefreq, priority });
   };
 
-  // 1. Core public pages
+  // 1. Core public pages (strictly tools-only: no articles/blog, no search URLs, no drafts)
   add('/', 'weekly', '1.0');
   add('/tools', 'weekly', '0.9');
+  add('/categories', 'weekly', '0.85');
+  add('/countries', 'weekly', '0.85');
 
-  // 2. Published categories
+  // 2. Published categories (15)
   for (const category of CATEGORIES) {
     if (category.status === 'published') {
       add(`/category/${category.slug}`, 'weekly', '0.85');
     }
   }
 
-  // 3. Published tools (all 18)
+  // 3. Published tools (30)
   for (const tool of getPublishedTools()) {
     add(`/tools/${tool.slug}`, 'monthly', '0.9');
   }
 
-  // 4. Published articles ONLY (draft articles are strictly excluded)
-  const publishedArticles = getPublishedArticles();
-  if (publishedArticles.length > 0) {
-    add('/articles', 'weekly', '0.75');
-    for (const article of publishedArticles) {
-      add(`/articles/${article.slug}`, 'monthly', '0.8');
-    }
+  // 4. Country pages (10)
+  for (const country of COUNTRIES) {
+    add(`/country/${country.slug}`, 'monthly', '0.75', true);
   }
 
   // 5. Public informational pages
@@ -76,12 +84,13 @@ ${urlNodes}
 
 export function buildRobotsTxt(): string {
   return `# RajPetBox Robots.txt — https://rajpetbox.online
-# A RajToolBox Network Website
+# A RajToolBox Network Website (Tools-Only Platform)
 
 User-agent: *
 Allow: /
 Disallow: /drafts/
 Disallow: /search
+Disallow: /articles
 Disallow: /*?*
 
 Sitemap: ${SITE_URL}/sitemap.xml

@@ -6,7 +6,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|src/assets/|.*\\.(?:xml|txt|ico|png|jpg|jpeg|webp|svg|js|css|json|woff2?|map|html)$).*)",
+      "source": "/((?!api/|assets/|src/assets/|.*\\.(?:xml|txt|ico|png|jpg|jpeg|webp|svg|js|css|json|woff2?|map|html)$).*)",
       "destination": "/index.html"
     }
   ],

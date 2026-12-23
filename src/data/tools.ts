@@ -1,24 +1,45 @@
 import { CategorySlug } from './categories';
 
+export type PetTypeTag = 'dog' | 'cat' | 'small-pet' | 'all';
+export type ToolTypeTag = 'calculator' | 'tracker' | 'planner' | 'organizer' | 'checklist';
+
 export type ToolId =
+  // 1–5 Pet Health Tools
+  | 'pet-health-record-organizer'
+  | 'pet-vaccination-tracker'
+  | 'pet-medication-schedule-planner'
+  | 'pet-symptom-journal'
+  | 'pet-vet-visit-planner'
+  // 6–10 Dog Tools
   | 'dog-age-calculator'
+  | 'dog-food-calculator'
+  | 'dog-weight-tracker'
+  | 'dog-pregnancy-calculator'
+  | 'dog-walking-planner'
+  // 11–15 Cat Tools
   | 'cat-age-calculator'
-  | 'pet-bmi-body-condition-estimator'
-  | 'dog-daily-calorie-calculator'
-  | 'cat-daily-calorie-calculator'
-  | 'pet-water-intake-estimator'
-  | 'dog-food-quantity-calculator'
-  | 'cat-food-quantity-calculator'
+  | 'cat-food-calculator'
+  | 'cat-weight-tracker'
+  | 'cat-litter-cost-calculator'
+  | 'cat-care-planner'
+  // 16–20 Nutrition & Feeding Tools
+  | 'pet-calorie-calculator'
   | 'pet-feeding-schedule-planner'
-  | 'puppy-growth-tracker'
-  | 'kitten-growth-tracker'
-  | 'pet-weight-tracker'
-  | 'monthly-pet-expense-calculator'
-  | 'annual-pet-care-cost-calculator'
-  | 'pet-adoption-budget-calculator'
-  | 'pet-vaccination-schedule-planner'
-  | 'pet-medication-schedule-reminder'
-  | 'pet-travel-checklist-generator';
+  | 'pet-food-cost-calculator'
+  | 'pet-water-intake-estimator'
+  | 'pet-treat-portion-calculator'
+  // 21–25 Grooming & Activity Tools
+  | 'pet-grooming-schedule-planner'
+  | 'pet-bathing-schedule-planner'
+  | 'pet-exercise-planner'
+  | 'pet-activity-tracker'
+  | 'pet-weight-goal-tracker'
+  // 26–30 Pet Finance & Planning
+  | 'pet-monthly-budget-calculator'
+  | 'pet-annual-expense-calculator'
+  | 'pet-adoption-cost-calculator'
+  | 'pet-insurance-budget-estimator'
+  | 'pet-travel-checklist-planner';
 
 export interface ToolFaq {
   question: string;
@@ -31,16 +52,24 @@ export interface ToolMeta {
   name: string;
   shortDescription: string;
   intro: string;
+  group:
+    | 'pet-health'
+    | 'dog-tools'
+    | 'cat-tools'
+    | 'nutrition-feeding'
+    | 'grooming-activity'
+    | 'finance-planning';
   primaryCategory: CategorySlug;
   categories: CategorySlug[];
-  group: 'health-nutrition' | 'care-planning' | 'expense-management';
+  petTypes: PetTypeTag[];
+  toolType: ToolTypeTag;
   icon: string;
-  featured: boolean;
-  isHealthTool: boolean;
+  popular: boolean;
+  recentlyAdded: boolean;
+  isHealthEstimate: boolean;
+  keywords: string[];
   status: 'published';
-  formulaTitle: string;
-  formulaExplanation: string;
-  exampleTitle: string;
+  formulaNote: string;
   exampleSteps: string[];
   howToUse: string[];
   safetyNotes: string[];
@@ -51,1090 +80,879 @@ export interface ToolMeta {
 }
 
 export const TOOLS: ToolMeta[] = [
-  // =========================================================================
-  // PET HEALTH & NUTRITION TOOLS (1 - 6)
-  // =========================================================================
+  // ======================== PET HEALTH TOOLS (1–5) ========================
+  {
+    id: 'pet-health-record-organizer',
+    slug: 'pet-health-record-organizer',
+    name: 'Pet Health Record Organizer',
+    shortDescription: 'Store your pet’s microchip ID, vet clinic, allergies and health notes locally.',
+    intro: 'Keep essential profile details—breed, birthdate, microchip number, emergency vet contacts and allergy notes—organized privately in your browser.',
+    group: 'pet-health',
+    primaryCategory: 'pet-records-management-tools',
+    categories: ['pet-records-management-tools', 'pet-health-calculators', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'organizer',
+    icon: 'clipboard-list',
+    popular: true,
+    recentlyAdded: true,
+    isHealthEstimate: true,
+    keywords: ['record', 'microchip', 'medical', 'vet', 'allergy', 'profile', 'small pet'],
+    status: 'published',
+    formulaNote: 'Saves structured profile entries directly in your device’s browser localStorage with one-click copy/export.',
+    exampleSteps: ['Enter pet name, species and microchip ID.', 'Add veterinary clinic phone and allergy notes.', 'Click Save Profile or Copy Summary for travel or boarding.'],
+    howToUse: ['Fill in your pet’s core details and clinic contacts.', 'Add one or more medical history notes or reminders.', 'Click Save Record to persist locally and Copy Summary anytime.'],
+    safetyNotes: ['Browser storage stays private on your device; keep official printed/signed vet records as backup.', 'Always share complete history with your licensed veterinarian during exams.'],
+    faqs: [
+      { question: 'Is my pet’s health record uploaded to any server?', answer: 'No. All fields are stored strictly inside your browser’s localStorage.' },
+      { question: 'Can I use this for rabbits, birds or small pets?', answer: 'Yes. Choose any species to organize microchip, clinic and care details.' },
+    ],
+    relatedSlugs: ['pet-vaccination-tracker', 'pet-medication-schedule-planner', 'pet-vet-visit-planner', 'pet-symptom-journal'],
+    seoTitle: 'Pet Health Record Organizer | RajPetBox',
+    seoDescription: 'Organize pet microchip ID, veterinary contacts, allergy notes and health profiles privately in your browser.',
+  },
+  {
+    id: 'pet-vaccination-tracker',
+    slug: 'pet-vaccination-tracker',
+    name: 'Pet Vaccination Tracker',
+    shortDescription: 'Log veterinarian-issued vaccines and monitor renewal due-date countdowns.',
+    intro: 'Transcribe exact vaccine names, administration dates and next due dates from your licensed veterinarian’s official certificate to keep renewals organized.',
+    group: 'pet-health',
+    primaryCategory: 'vaccination-care-trackers',
+    categories: ['vaccination-care-trackers', 'pet-records-management-tools', 'pet-health-calculators', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'tracker',
+    icon: 'shield-check',
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: true,
+    keywords: ['vaccine', 'vaccination', 'certificate', 'booster', 'vet', 'rabies', 'due date'],
+    status: 'published',
+    formulaNote: 'Days Remaining = Vet Next Due Date − Today. Status bands: Up to date (>30 days), Due soon (0–30 days), Past due (<0 days).',
+    exampleSteps: ['Enter vaccine name exactly as printed on your certificate.', 'Enter date administered and vet-assigned next due date.', 'Review countdown and copy summary before boarding or travel.'],
+    howToUse: ['Enter your pet’s name and veterinary clinic.', 'Add vaccine records directly from your official certificate.', 'Sort and copy the log whenever needed.'],
+    safetyNotes: ['RajPetBox does NOT invent or prescribe vaccination schedules or intervals.', 'Vaccine protocols vary by region, law and lifestyle—follow your licensed veterinarian’s guidance.'],
+    faqs: [
+      { question: 'Why doesn’t this tracker auto-generate vaccine due dates?', answer: 'Intervals vary by country, local regulations, vaccine duration and individual health. Only your veterinarian sets valid schedules.' },
+      { question: 'Does it work offline in my browser?', answer: 'Yes. Saved certificates remain locally in browser storage.' },
+    ],
+    relatedSlugs: ['pet-health-record-organizer', 'pet-medication-schedule-planner', 'pet-vet-visit-planner', 'pet-travel-checklist-planner'],
+    seoTitle: 'Pet Vaccination Tracker – Vet Record Organizer | RajPetBox',
+    seoDescription: 'Track veterinarian-issued pet vaccines and renewal countdowns privately in your browser with RajPetBox.',
+  },
+  {
+    id: 'pet-medication-schedule-planner',
+    slug: 'pet-medication-schedule-planner',
+    name: 'Pet Medication Schedule Planner',
+    shortDescription: 'Turn vet prescription labels into a daily check-off dose timetable.',
+    intro: 'Avoid missed or accidental double doses by logging exact instructions from your veterinarian’s prescription label with daily given check-offs.',
+    group: 'pet-health',
+    primaryCategory: 'vaccination-care-trackers',
+    categories: ['vaccination-care-trackers', 'pet-records-management-tools', 'pet-health-calculators'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'planner',
+    icon: 'pill',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: true,
+    keywords: ['medication', 'medicine', 'dose', 'reminder', 'prescription', 'vet', 'pill'],
+    status: 'published',
+    formulaNote: 'Generates evenly spaced daily reminder slots (every 24h, 12h, 8h or 6h) strictly from your entered start time and vet-prescribed frequency.',
+    exampleSteps: ['Copy medication name and exact dose wording from your vet bottle.', 'Select twice daily starting 08:00.', 'Check off 8:00 AM and 8:00 PM slots as doses are administered.'],
+    howToUse: ['Enter the exact text printed on your veterinarian’s prescription label.', 'Choose prescribed frequency and first daily dose time.', 'Check off doses each day and copy the caregiver sheet for family or sitters.'],
+    safetyNotes: ['RajPetBox never prescribes drugs or calculates medication dosages.', 'Contact your prescribing veterinarian immediately if a dose is missed or duplicated.'],
+    faqs: [
+      { question: 'Does this calculate dosages by pet weight?', answer: 'No. Only a licensed veterinarian can prescribe medication dosages.' },
+      { question: 'How do I share the checklist with a pet sitter?', answer: 'Click Copy Caregiver Sheet to copy a clean timestamped text summary.' },
+    ],
+    relatedSlugs: ['pet-vaccination-tracker', 'pet-health-record-organizer', 'pet-feeding-schedule-planner', 'pet-vet-visit-planner'],
+    seoTitle: 'Pet Medication Schedule Planner | RajPetBox',
+    seoDescription: 'Organize vet-prescribed pet medication instructions into a daily check-off checklist locally in your browser.',
+  },
+  {
+    id: 'pet-symptom-journal',
+    slug: 'pet-symptom-journal',
+    name: 'Pet Symptom Journal',
+    shortDescription: 'Record dated observations like appetite, energy or mood notes for your vet.',
+    intro: 'When something feels slightly off, calm dated notes help your veterinarian spot patterns quickly. Log non-diagnostic observations cleanly in your browser.',
+    group: 'pet-health',
+    primaryCategory: 'pet-health-calculators',
+    categories: ['pet-health-calculators', 'pet-records-management-tools', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'tracker',
+    icon: 'notebook-pen',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: true,
+    keywords: ['symptom', 'journal', 'diary', 'log', 'vet', 'observation', 'appetite', 'health'],
+    status: 'published',
+    formulaNote: 'Chronological observation log only — does not evaluate, score, or diagnose symptoms.',
+    exampleSteps: ['Pick the date, area observed (e.g., Appetite, Energy, Digestion), and severity note.', 'Write a short factual note.', 'Copy the dated journal summary before calling your clinic.'],
+    howToUse: ['Enter pet name, observation date and brief factual description.', 'Click Add Entry to save locally in your browser.', 'Bring or copy the chronological log for your veterinary appointment.'],
+    safetyNotes: ['This journal NEVER diagnoses diseases or assesses medical urgency.', 'If your pet shows distress, breathing difficulty, collapse, repeated vomiting or refusal to drink, seek emergency veterinary care immediately.'],
+    faqs: [
+      { question: 'Does the journal suggest diagnoses or remedies?', answer: 'No. It strictly organizes factual dated notes for review by a licensed veterinarian.' },
+      { question: 'Can I clear old entries anytime?', answer: 'Yes, remove single entries or clear the entire log with one click.' },
+    ],
+    relatedSlugs: ['pet-vet-visit-planner', 'pet-health-record-organizer', 'pet-weight-goal-tracker', 'pet-medication-schedule-planner'],
+    seoTitle: 'Pet Symptom Journal – Dated Vet Observation Log | RajPetBox',
+    seoDescription: 'Log factual dated pet observations like appetite, sleep and energy changes privately to share with your veterinarian.',
+  },
+  {
+    id: 'pet-vet-visit-planner',
+    slug: 'pet-vet-visit-planner',
+    name: 'Pet Vet Visit Planner',
+    shortDescription: 'Prepare appointment checklists, questions and essentials before clinic visits.',
+    intro: 'Get the most out of every veterinary appointment by organizing your visit reason, questions to ask, items to bring and post-visit follow-up notes.',
+    group: 'pet-health',
+    primaryCategory: 'pet-adoption-planning-tools',
+    categories: ['pet-adoption-planning-tools', 'pet-records-management-tools', 'pet-health-calculators'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'planner',
+    icon: 'stethoscope',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: false,
+    keywords: ['vet', 'veterinary', 'appointment', 'checkup', 'questions', 'clinic', 'planner'],
+    status: 'published',
+    formulaNote: 'Structured pre-appointment checklist with interactive pack checks and custom question list.',
+    exampleSteps: ['Enter clinic name, appointment date and visit type.', 'Add your top 3 questions for the vet.', 'Check off carrier/leash, records and food label photos before leaving home.'],
+    howToUse: ['Set visit details and optional appointment date/time.', 'Add specific questions about diet, weight or preventive care.', 'Copy your visit brief to keep on your phone at the clinic.'],
+    safetyNotes: ['For emergencies or sudden severe symptoms, call your emergency animal hospital immediately rather than waiting for a scheduled checklist.'],
+    faqs: [
+      { question: 'What should I bring to a routine wellness checkup?', answer: 'Official vaccination certificates, a photo of your pet’s food/treat labels, current medication bottles and any weight or symptom notes.' },
+    ],
+    relatedSlugs: ['pet-health-record-organizer', 'pet-vaccination-tracker', 'pet-symptom-journal', 'pet-annual-expense-calculator'],
+    seoTitle: 'Pet Vet Visit Planner & Question Checklist | RajPetBox',
+    seoDescription: 'Prepare veterinary appointments with questions, bring-along checklists and saved visit notes on RajPetBox.',
+  },
+
+  // ======================== DOG TOOLS (6–10) ========================
   {
     id: 'dog-age-calculator',
     slug: 'dog-age-calculator',
     name: 'Dog Age Calculator',
-    shortDescription:
-      'Convert your dog’s calendar age into an estimated human-year equivalent adjusted for small, medium, large, or giant breed size.',
-    intro:
-      'Dogs mature rapidly during their first two years and age at different rates depending on adult breed size. Enter your dog’s age and size category to estimate their human-equivalent age and current life stage.',
-    primaryCategory: 'dog-care',
-    categories: ['dog-care', 'pet-health'],
-    group: 'health-nutrition',
+    shortDescription: 'Convert dog years into human-equivalent age adjusted for breed size.',
+    intro: 'Estimate your dog’s human-equivalent age and life stage using size-adjusted veterinary curves (small, medium, large or giant breeds).',
+    group: 'dog-tools',
+    primaryCategory: 'dog-care-tools',
+    categories: ['dog-care-tools', 'pet-age-calculators', 'pet-health-calculators'],
+    petTypes: ['dog'],
+    toolType: 'calculator',
     icon: 'dog',
-    featured: true,
-    isHealthTool: true,
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: true,
+    keywords: ['dog age', 'dog years', 'human years', 'puppy', 'senior dog', 'breed size'],
     status: 'published',
-    formulaTitle: 'Size-Adjusted Canine Aging Model (AVMA / AAHA Reference)',
-    formulaExplanation:
-      'Rather than multiplying dog years by a flat 7, veterinary guidelines account for rapid early maturation: Year 1 equals roughly 15 human years and Year 2 adds 9 human years (24 total). From Year 3 onward, each calendar year adds approximately 4 years for small dogs (<9 kg), 5 years for medium dogs (9–23 kg), 6 years for large dogs (23–41 kg), and 7 years for giant breeds (>41 kg). For dogs 1 year and older, we also display the logarithmic epigenetic reference formula: 16 × ln(dog age) + 31.',
-    exampleTitle: 'Example: 5-Year-Old Medium Dog (18 kg)',
-    exampleSteps: [
-      'Select Breed Size: Medium (9–23 kg / 20–50 lb).',
-      'Enter Age: 5 years, 0 months.',
-      'Year 1 = 15 human years, Year 2 = +9 (24 human years).',
-      'Remaining 3 years × 5 human years/year = +15 years.',
-      'Estimated Human-Equivalent Age: 39 years (Mature Adult life stage).',
-    ],
-    howToUse: [
-      'Enter your dog’s age in years and optional additional months.',
-      'Choose the adult weight class that best represents your dog’s breed size.',
-      'Click Calculate to see the size-adjusted human age estimate, epigenetic reference value, and life stage.',
-      'Use Copy Result to save the estimate or Reset to check another dog.',
-    ],
-    safetyNotes: [
-      'Human-year equivalents are educational estimates designed to help you understand general life-stage needs.',
-      'Individual aging depends on genetics, nutrition, dental care, activity, and veterinary preventive care.',
-      'Consult your veterinarian when transitioning to senior wellness exams or age-specific diets.',
-    ],
+    formulaNote: 'Year 1 = 15 human yrs, Year 2 = +9 (24 total), each year after adds 4 (small), 5 (medium), 6 (large) or 7 (giant). Also shows 16×ln(age)+31 reference for age 1+.',
+    exampleSteps: ['Select Medium breed (9–23 kg).', 'Enter 5 years, 0 months.', 'Estimated human age: 24 + (3×5) = 39 years (Mature Adult).'],
+    howToUse: ['Enter your dog’s age in years and additional months.', 'Choose the closest adult breed size class.', 'Click Calculate to view human-year estimate and life stage.'],
+    safetyNotes: ['Human-year conversions are educational estimates only and do not diagnose age-related conditions.'],
     faqs: [
-      {
-        question: 'Why is the old "multiply by 7" rule inaccurate for dogs?',
-        answer:
-          'Dogs reach physical maturity much faster than humans in their first two years, and large or giant breeds typically age faster later in life than small breeds. Size-adjusted curves better reflect biological aging.',
-      },
-      {
-        question: 'What is the epigenetic logarithmic age shown alongside the size-adjusted estimate?',
-        answer:
-          'Researchers studying canine DNA methylation published the formula 16 × ln(age) + 31 (primarily studied in Labrador Retrievers). Showing both values provides helpful educational context.',
-      },
-      {
-        question: 'When is a dog generally considered a senior?',
-        answer:
-          'Small dogs often enter their senior stage around 10–11 years, medium dogs around 8–10 years, large dogs around 7–8 years, and giant breeds around 6–7 years. Your veterinarian can confirm your dog’s specific life stage.',
-      },
+      { question: 'Why isn’t "multiply by 7" accurate?', answer: 'Dogs mature rapidly in the first two years, and larger breeds typically age faster later in life than small breeds.' },
     ],
-    relatedSlugs: [
-      'cat-age-calculator',
-      'dog-daily-calorie-calculator',
-      'puppy-growth-tracker',
-      'pet-bmi-body-condition-estimator',
-    ],
-    seoTitle: 'Dog Age Calculator – Dog Years to Human Years by Size | RajPetBox',
-    seoDescription:
-      'Convert dog years to human years accurately using breed-size aging curves and epigenetic formulas. Free client-side Dog Age Calculator on RajPetBox.',
+    relatedSlugs: ['cat-age-calculator', 'dog-food-calculator', 'dog-weight-tracker', 'dog-walking-planner'],
+    seoTitle: 'Dog Age Calculator – Size-Adjusted Dog Years | RajPetBox',
+    seoDescription: 'Convert dog years to human years using small, medium, large and giant breed aging curves on RajPetBox.',
   },
+  {
+    id: 'dog-food-calculator',
+    slug: 'dog-food-calculator',
+    name: 'Dog Food Calculator',
+    shortDescription: 'Calculate daily and per-meal cups & grams from your dog food bag label.',
+    intro: 'Turn your dog’s daily calorie target and the exact kcal/cup or kcal/100g printed on your dog food packaging into clear daily and per-meal portions.',
+    group: 'dog-tools',
+    primaryCategory: 'dog-care-tools',
+    categories: ['dog-care-tools', 'pet-food-nutrition-tools', 'feeding-schedule-tools'],
+    petTypes: ['dog'],
+    toolType: 'calculator',
+    icon: 'bone',
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: true,
+    keywords: ['dog food', 'kibble', 'cups', 'grams', 'portion', 'meal', 'bag'],
+    status: 'published',
+    formulaNote: 'Daily Cups = Target Daily kcal ÷ Food Label kcal/cup. Daily Grams = (Target kcal ÷ Label kcal/100g) × 100. Bag Days = Bag Weight (g) ÷ Daily Grams.',
+    exampleSteps: ['Target 850 kcal/day with 380 kcal/cup label.', 'Daily total ≈ 2.24 cups (235 g).', 'Split across 2 meals = 1.12 cups (117 g) per meal.'],
+    howToUse: ['Enter daily calorie goal (use Pet Calorie Calculator if unsure).', 'Copy kcal/cup or kcal/100g straight from your food bag label.', 'Set meals/day and optional bag size to estimate duration.'],
+    safetyNotes: ['Results depend strictly on the food label values you enter—no generic portion suits every dog.', 'Adjust gradually under veterinary guidance based on body condition.'],
+    faqs: [
+      { question: 'Is weighing kibble in grams better than scooping?', answer: 'Yes. Digital gram scales avoid the 15–30% variability of hand-scooped cups.' },
+    ],
+    relatedSlugs: ['pet-calorie-calculator', 'pet-feeding-schedule-planner', 'pet-food-cost-calculator', 'pet-treat-portion-calculator'],
+    seoTitle: 'Dog Food Calculator – Label-Based Cups & Grams | RajPetBox',
+    seoDescription: 'Calculate exact dog food cups and grams per meal using your actual food bag calorie label on RajPetBox.',
+  },
+  {
+    id: 'dog-weight-tracker',
+    slug: 'dog-weight-tracker',
+    name: 'Dog Weight Tracker',
+    shortDescription: 'Log dog weigh-ins, visualize trends and compare with a vet target weight.',
+    intro: 'Monitor your dog’s weight over weeks and months with a private browser-saved history, interactive trend chart and vet-ready copy summary.',
+    group: 'dog-tools',
+    primaryCategory: 'dog-care-tools',
+    categories: ['dog-care-tools', 'pet-weight-growth-tools', 'pet-health-calculators'],
+    petTypes: ['dog'],
+    toolType: 'tracker',
+    icon: 'scale',
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: true,
+    keywords: ['dog weight', 'puppy weight', 'tracker', 'chart', 'kg', 'lb', 'obesity'],
+    status: 'published',
+    formulaNote: 'Calculates total change, percentage change and distance to your optional veterinarian-provided target weight.',
+    exampleSteps: ['Enter your dog’s name, unit (kg/lb) and optional target weight.', 'Add dated weigh-in entries.', 'Track progress clearly on the SVG trend chart.'],
+    howToUse: ['Pick kg or lb and enter an optional vet target.', 'Log dated weigh-ins with short notes.', 'Copy the weight log before veterinary checkups.'],
+    safetyNotes: ['Unexplained weight gain or loss should be evaluated promptly by a veterinarian.'],
+    faqs: [
+      { question: 'How often should I weigh my dog?', answer: 'Growing puppies benefit from weigh-ins every 1–2 weeks; adult dogs typically monthly or at routine checkups.' },
+    ],
+    relatedSlugs: ['pet-weight-goal-tracker', 'dog-food-calculator', 'dog-age-calculator', 'cat-weight-tracker'],
+    seoTitle: 'Dog Weight Tracker – Log & Trend Chart | RajPetBox',
+    seoDescription: 'Track your dog’s weight locally in your browser with trend charts and veterinary target comparisons on RajPetBox.',
+  },
+  {
+    id: 'dog-pregnancy-calculator',
+    slug: 'dog-pregnancy-calculator',
+    name: 'Dog Pregnancy Calculator',
+    shortDescription: 'Estimate approximate canine gestation milestones and due-date window.',
+    intro: 'Enter the breeding or mating date to see an educational canine gestation timeline (~63 days average, 58–68 day window) and prenatal vet check reminders.',
+    group: 'dog-tools',
+    primaryCategory: 'pet-pregnancy-breeding-calculators',
+    categories: ['pet-pregnancy-breeding-calculators', 'dog-care-tools', 'pet-health-calculators'],
+    petTypes: ['dog'],
+    toolType: 'calculator',
+    icon: 'baby',
+    popular: true,
+    recentlyAdded: true,
+    isHealthEstimate: true,
+    keywords: ['dog pregnancy', 'whelping', 'due date', 'gestation', 'puppies', 'breeding'],
+    status: 'published',
+    formulaNote: 'Uses standard canine gestation estimate: 63 days average from ovulation/mating (typical broad delivery window: 58 to 68 days).',
+    exampleSteps: ['Enter known mating date.', 'Calculator outputs approximate day 28 vet ultrasound window, day 45 X-ray discussion window, and day 58–68 whelping window.'],
+    howToUse: ['Select the breeding or mating date.', 'Click Calculate Timeline to view key milestone dates.', 'Share the approximate window with your veterinarian to confirm pregnancy medically.'],
+    safetyNotes: ['This calculator gives date estimates only—it cannot confirm pregnancy or predict litter size.', 'Consult a licensed veterinarian for prenatal nutrition, ultrasound/X-ray confirmation and emergency whelping planning.'],
+    faqs: [
+      { question: 'How long is a dog’s pregnancy on average?', answer: 'Canine gestation averages about 63 days from ovulation, with normal deliveries commonly ranging between 58 and 68 days.' },
+    ],
+    relatedSlugs: ['dog-age-calculator', 'dog-weight-tracker', 'pet-vet-visit-planner', 'pet-calorie-calculator'],
+    seoTitle: 'Dog Pregnancy Calculator – Gestation & Due Date Estimate | RajPetBox',
+    seoDescription: 'Estimate approximate canine pregnancy milestones and whelping window from mating date with vet guidance notes on RajPetBox.',
+  },
+  {
+    id: 'dog-walking-planner',
+    slug: 'dog-walking-planner',
+    name: 'Dog Walking Planner',
+    shortDescription: 'Build a daily walking routine tailored to age, energy level and weather.',
+    intro: 'Plan balanced morning, midday and evening walks adjusted for your dog’s life stage, energy profile and outdoor heat or cold precautions.',
+    group: 'dog-tools',
+    primaryCategory: 'pet-exercise-activity-tools',
+    categories: ['pet-exercise-activity-tools', 'dog-care-tools'],
+    petTypes: ['dog'],
+    toolType: 'planner',
+    icon: 'footprints',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: true,
+    keywords: ['dog walk', 'walking', 'exercise', 'daily routine', 'leash', 'enrichment'],
+    status: 'published',
+    formulaNote: 'Splits estimated daily active minutes cleanly into 2–3 walks based on age group and energy level, adding weather safety tips.',
+    exampleSteps: ['Select Adult dog, Moderate energy, Mild weather.', 'Result schedules two 25-minute walks plus a 10-minute sniff break.'],
+    howToUse: ['Choose age group, energy level and outdoor climate.', 'Set your preferred morning walk time.', 'Click Build Walking Plan and copy for household reminders.'],
+    safetyNotes: ['Stop walks immediately if your dog pants heavily, limps or shows heat stress. Check hot pavement with your palm first.', 'Verify safe exercise limits with your vet for young puppies or senior/joint-sensitive dogs.'],
+    faqs: [
+      { question: 'How much should I walk a puppy?', answer: 'Avoid forced high-impact running while growth plates develop; short gentle sniff walks and supervised play are usually recommended.' },
+    ],
+    relatedSlugs: ['pet-exercise-planner', 'pet-activity-tracker', 'dog-weight-tracker', 'pet-water-intake-estimator'],
+    seoTitle: 'Dog Walking Planner – Daily Walk Schedule | RajPetBox',
+    seoDescription: 'Plan balanced daily dog walks adjusted for age, energy level and climate conditions on RajPetBox.',
+  },
+
+  // ======================== CAT TOOLS (11–15) ========================
   {
     id: 'cat-age-calculator',
     slug: 'cat-age-calculator',
     name: 'Cat Age Calculator',
-    shortDescription:
-      'Estimate your cat’s human-equivalent age and AAHA feline life stage from early kittenhood through senior years.',
-    intro:
-      'Cats develop quickly during their first 24 months before settling into a steady adult aging pace. Enter your cat’s age in years and months to estimate their human-year equivalent and life stage.',
-    primaryCategory: 'cat-care',
-    categories: ['cat-care', 'pet-health'],
-    group: 'health-nutrition',
+    shortDescription: 'Convert cat years into estimated human age and AAHA feline life stage.',
+    intro: 'Understand your cat’s developmental life stage from playful kittenhood through mature adult and senior years using established feline guidelines.',
+    group: 'cat-tools',
+    primaryCategory: 'cat-care-tools',
+    categories: ['cat-care-tools', 'pet-age-calculators', 'pet-health-calculators'],
+    petTypes: ['cat'],
+    toolType: 'calculator',
     icon: 'cat',
-    featured: true,
-    isHealthTool: true,
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: true,
+    keywords: ['cat age', 'cat years', 'human years', 'kitten', 'senior cat', 'feline'],
     status: 'published',
-    formulaTitle: 'AAHA / AAFP Feline Life Stage Model',
-    formulaExplanation:
-      'Following established feline life-stage guidelines, a cat’s first calendar year corresponds to approximately 15 human years, and the second year adds 9 human years (reaching 24 human years at age 2). Every calendar year after age 2 adds approximately 4 human years. For kittens under 12 months, monthly developmental milestones are smoothly interpolated.',
-    exampleTitle: 'Example: 7-Year-Old Indoor Cat',
-    exampleSteps: [
-      'Enter Age: 7 years, 0 months.',
-      'Year 1 = 15 human years; Year 2 = +9 (24 human years).',
-      'Additional 5 years × 4 human years/year = +20 human years.',
-      'Estimated Human-Equivalent Age: 44 years (Mature Adult stage).',
-    ],
-    howToUse: [
-      'Enter your cat’s age in years and additional months (for kittens under 1 year, enter 0 years and months 1–11).',
-      'Select whether your cat lives strictly indoors or has outdoor access for contextual wellness reminders.',
-      'Click Calculate to view the estimated human age and feline life stage.',
-    ],
-    safetyNotes: [
-      'Cat-to-human age conversions are educational estimates and cannot diagnose age-related medical conditions.',
-      'Cats often mask subtle discomfort; regular annual or semi-annual veterinary checkups are especially helpful as cats enter mature and senior years.',
-    ],
+    formulaNote: 'Year 1 ≈ 15 human yrs, Year 2 adds +9 (24 total), each subsequent year adds 4 human years.',
+    exampleSteps: ['Enter 7 years, 0 months.', '24 + (5 × 4) = 44 estimated human years (Mature Adult stage).'],
+    howToUse: ['Enter your cat’s age in years and additional months.', 'Choose Indoor or Outdoor access for tailored wellness context.', 'Click Calculate to view human-year estimate.'],
+    safetyNotes: ['Age conversions are educational estimates only and cannot diagnose medical conditions.'],
     faqs: [
-      {
-        question: 'How old is a 1-year-old cat in human years?',
-        answer:
-          'A 1-year-old cat is generally compared to a 15-year-old human teenager because cats complete most of their physical growth within their first year.',
-      },
-      {
-        question: 'At what age is a cat considered a senior?',
-        answer:
-          'AAHA/AAFP feline life stage guidelines classify cats 0–1 year as Kitten, 1–6 years as Young Adult, 7–10 years as Mature Adult, and over 10 years as Senior.',
-      },
-      {
-        question: 'Does indoor vs. outdoor lifestyle change the formula?',
-        answer:
-          'The biological aging formula remains the same, though indoor cats typically face fewer environmental hazards and often live longer with regular preventive veterinary care.',
-      },
+      { question: 'When is a cat considered a senior?', answer: 'Generally over 10 years old, though veterinary checkups are important across all stages.' },
     ],
-    relatedSlugs: [
-      'dog-age-calculator',
-      'cat-daily-calorie-calculator',
-      'kitten-growth-tracker',
-      'pet-water-intake-estimator',
-    ],
+    relatedSlugs: ['dog-age-calculator', 'cat-food-calculator', 'cat-weight-tracker', 'cat-care-planner'],
     seoTitle: 'Cat Age Calculator – Cat Years to Human Years | RajPetBox',
-    seoDescription:
-      'Calculate your cat’s human-equivalent age and AAHA feline life stage using our free, instant Cat Age Calculator on RajPetBox.',
+    seoDescription: 'Estimate your cat’s human-equivalent age and AAHA feline life stage on RajPetBox.',
   },
   {
-    id: 'pet-bmi-body-condition-estimator',
-    slug: 'pet-bmi-body-condition-estimator',
-    name: 'Pet BMI / Body Condition Estimator',
-    shortDescription:
-      'Estimate your dog or cat’s Body Condition Score (1–9 scale) using visual, rib-palpation, and reference-weight observations.',
-    intro:
-      'Unlike humans, pets vary widely in frame size and breed shape, so veterinarians rely on the 9-point Body Condition Score (BCS) rather than human BMI alone. Combine hands-on rib, waist, and tummy-tuck checks with optional target-weight comparison for a practical at-home estimate.',
-    primaryCategory: 'pet-health',
-    categories: ['pet-health', 'dog-care', 'cat-care'],
-    group: 'health-nutrition',
-    icon: 'activity',
-    featured: true,
-    isHealthTool: true,
+    id: 'cat-food-calculator',
+    slug: 'cat-food-calculator',
+    name: 'Cat Food Calculator',
+    shortDescription: 'Calculate wet cans/pouches and dry kibble grams from your cat food labels.',
+    intro: 'Whether you feed wet only, dry only, or mixed meals, enter your cat’s daily calorie goal and packaging labels to calculate balanced portions.',
+    group: 'cat-tools',
+    primaryCategory: 'cat-care-tools',
+    categories: ['cat-care-tools', 'pet-food-nutrition-tools', 'feeding-schedule-tools'],
+    petTypes: ['cat'],
+    toolType: 'calculator',
+    icon: 'utensils',
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: true,
+    keywords: ['cat food', 'wet food', 'dry food', 'cans', 'pouches', 'grams', 'mixed feeding'],
     status: 'published',
-    formulaTitle: 'WSAVA 9-Point Body Condition Assessment Guide',
-    formulaExplanation:
-      'The estimator averages three standardized physical observations—rib cover palpation, overhead waist definition, and side abdominal tuck—mapped onto the WSAVA 1–9 Body Condition Score scale (where 4–5 represents an ideal lean condition). If you also enter a veterinarian-provided ideal reference weight, it calculates the percentage variance from that target.',
-    exampleTitle: 'Example: Medium Dog with Slight Fat Cover Over Ribs',
-    exampleSteps: [
-      'Select Species: Dog; Current Weight: 22 kg; Optional Vet Target Weight: 20 kg.',
-      'Select Rib Check: Palpable with slight excess fat cover (Score 6).',
-      'Select Waist Check: Waist barely visible from above (Score 6).',
-      'Select Abdominal Tuck: Mild tuck present (Score 6).',
-      'Estimated BCS: 6 / 9 (Slightly Above Ideal) and +10% above the entered reference weight.',
-    ],
-    howToUse: [
-      'Choose Dog or Cat and enter your pet’s current weight in kg or lb.',
-      'Optionally enter an ideal target weight previously suggested by your veterinarian.',
-      'Select the descriptions that best match your gentle rib check, top-down waist view, and side profile.',
-      'Click Estimate Condition to review the 1–9 BCS estimate and shareable veterinary discussion summary.',
-    ],
-    safetyNotes: [
-      'This tool provides a non-diagnostic at-home Body Condition Score estimate only.',
-      'Thick coats, muscle mass, fluid retention, pregnancy, or underlying endocrine conditions can affect appearance—always confirm BCS with a licensed veterinarian.',
-      'Never start an aggressive weight-loss diet without veterinary guidance, especially for cats.',
-    ],
+    formulaNote: 'Splits daily kcal by wet/dry percentage. Wet Cans = Wet kcal ÷ Label kcal/can. Dry Grams = (Dry kcal ÷ Label kcal/100g) × 100.',
+    exampleSteps: ['250 kcal/day split 50% wet / 50% dry.', 'With 85 kcal/can and 400 kcal/100g dry: ~1.47 cans + ~31 g dry/day.'],
+    howToUse: ['Enter daily calorie target (use Pet Calorie Calculator first if needed).', 'Choose Wet, Dry, or Mixed ratio.', 'Input exact kcal values printed on your current cans/bags.'],
+    safetyNotes: ['All portions reflect your entered label values only.', 'Never abruptly starve or sharply restrict an overweight cat—sudden fasting risks hepatic lipidosis.'],
     faqs: [
-      {
-        question: 'Why do veterinarians use Body Condition Score (BCS) instead of BMI?',
-        answer:
-          'Dogs and cats span dramatic differences in skeletal structure and breed proportions. A hands-on 1–9 Body Condition Score evaluates body fat cover and silhouette directly regardless of breed.',
-      },
-      {
-        question: 'What is considered an ideal score on the 9-point BCS scale?',
-        answer:
-          'Scores of 4 and 5 out of 9 are generally considered ideal: ribs can be easily felt without heavy pressing, a waist is visible behind the ribs from above, and the abdomen tucks upward from the side.',
-      },
-      {
-        question: 'Can this tool diagnose obesity or malnutrition?',
-        answer:
-          'No. It is an educational screening aid to help you observe physical changes and discuss nutrition or weight plans with your veterinarian.',
-      },
+      { question: 'Why check each can’s kcal label?', answer: 'Pâté, mousse and gravy recipes can range from 60 to over 110 kcal per 85 g can.' },
     ],
-    relatedSlugs: [
-      'pet-weight-tracker',
-      'dog-daily-calorie-calculator',
-      'cat-daily-calorie-calculator',
-      'dog-food-quantity-calculator',
-    ],
-    seoTitle: 'Pet BMI & Body Condition Score (BCS) Estimator | RajPetBox',
-    seoDescription:
-      'Estimate your dog or cat’s WSAVA 1–9 Body Condition Score and weight variance with our free, vet-safe Pet BMI / Body Condition Estimator.',
+    relatedSlugs: ['pet-calorie-calculator', 'pet-water-intake-estimator', 'cat-litter-cost-calculator', 'cat-care-planner'],
+    seoTitle: 'Cat Food Calculator – Wet & Dry Label Portions | RajPetBox',
+    seoDescription: 'Calculate wet cans, dry grams and cups per meal from your exact cat food labels on RajPetBox.',
   },
   {
-    id: 'dog-daily-calorie-calculator',
-    slug: 'dog-daily-calorie-calculator',
-    name: 'Dog Daily Calorie Calculator',
-    shortDescription:
-      'Estimate your dog’s Resting Energy Requirement (RER) and Daily Energy Requirement (DER) in kcal/day by weight and activity.',
-    intro:
-      'Calculate an evidence-based daily calorie estimate for your dog using the standard veterinary Resting Energy Requirement (RER) formula adjusted for life stage, spay/neuter status, and activity level.',
-    primaryCategory: 'pet-nutrition',
-    categories: ['pet-nutrition', 'dog-care', 'pet-health'],
-    group: 'health-nutrition',
-    icon: 'flame',
-    featured: true,
-    isHealthTool: true,
+    id: 'cat-weight-tracker',
+    slug: 'cat-weight-tracker',
+    name: 'Cat Weight Tracker',
+    shortDescription: 'Log feline weigh-ins and monitor subtle weight trends with a chart.',
+    intro: 'Small weight shifts matter more in cats. Record dated weigh-ins privately in your browser to notice subtle changes early and share clean data with your vet.',
+    group: 'cat-tools',
+    primaryCategory: 'cat-care-tools',
+    categories: ['cat-care-tools', 'pet-weight-growth-tools', 'pet-health-calculators'],
+    petTypes: ['cat'],
+    toolType: 'tracker',
+    icon: 'scale',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: true,
+    keywords: ['cat weight', 'kitten weight', 'tracker', 'chart', 'grams', 'kg'],
     status: 'published',
-    formulaTitle: 'Veterinary RER & DER Equations (WSAVA / NRC)',
-    formulaExplanation:
-      'Resting Energy Requirement is calculated as RER = 70 × (body weight in kg)^0.75. Daily Energy Requirement (DER) multiplies RER by an established life-stage and activity factor (for example, 1.6 for a typical neutered adult dog, 1.8 for an intact adult, 1.2–1.4 for inactive/weight-prone dogs, 2.0–3.0 for active or growing puppies). We also show a ±10% practical range and the recommended 10% maximum treat allowance.',
-    exampleTitle: 'Example: 15 kg Neutered Adult Dog (Moderate Activity)',
-    exampleSteps: [
-      'Convert weight to kg if needed: 15 kg.',
-      'Calculate RER: 70 × (15 ^ 0.75) ≈ 534 kcal/day.',
-      'Apply Neutered Adult multiplier (1.6): 534 × 1.6 ≈ 854 kcal/day.',
-      'Practical daily range (±10%): ~769 to 939 kcal/day; keep treats under ~85 kcal/day.',
-    ],
-    howToUse: [
-      'Enter your dog’s weight and choose kilograms (kg) or pounds (lb).',
-      'Select the life stage and activity profile that best matches your dog.',
-      'Click Calculate to see RER, Estimated DER, ±10% range, and treat calorie limit.',
-      'Use the result inside our Dog Food Quantity Calculator with your food bag’s kcal/cup label.',
-    ],
-    safetyNotes: [
-      'Calorie outputs are starting estimates only—individual dogs can vary by 20% or more based on metabolism, breed, and environment.',
-      'For weight-loss plans, puppies of large/giant breeds, pregnant/nursing dogs, or medical diets, always confirm calorie targets with your veterinarian.',
-    ],
+    formulaNote: 'Computes net change, percentage shift and trend chart from saved entries.',
+    exampleSteps: ['Enter cat’s name, unit (kg or lb) and optional vet target.', 'Log monthly weigh-ins.', 'Copy summary before annual feline wellness exams.'],
+    howToUse: ['Add dated readings from a digital pet or kitchen scale.', 'Compare trend line against any vet-provided target.', 'Export/copy summary anytime.'],
+    safetyNotes: ['Gradual, unexplained weight loss or gain in cats warrants prompt veterinary evaluation.'],
     faqs: [
-      {
-        question: 'What is the difference between RER and DER?',
-        answer:
-          'RER (Resting Energy Requirement) is the baseline energy needed for basic bodily functions at rest. DER (Daily Energy Requirement) scales RER to account for normal daily movement, growth, or reproduction.',
-      },
-      {
-        question: 'Should treats be included in my dog’s daily calorie total?',
-        answer:
-          'Yes. Veterinary nutritionists typically recommend keeping treats and table extras at or below 10% of total daily calories so the main complete diet remains balanced.',
-      },
-      {
-        question: 'How do I convert daily calories into cups of kibble?',
-        answer:
-          'Check the "Calorie Content (ME)" panel on your dog food bag for kcal per cup or kcal per kg, then enter both values into the RajPetBox Dog Food Quantity Calculator.',
-      },
+      { question: 'What’s the easiest way to weigh an adult cat at home?', answer: 'Weigh yourself first, then weigh yourself holding your cat, and subtract the difference.' },
     ],
-    relatedSlugs: [
-      'dog-food-quantity-calculator',
-      'pet-feeding-schedule-planner',
-      'pet-bmi-body-condition-estimator',
-      'pet-water-intake-estimator',
-    ],
-    seoTitle: 'Dog Daily Calorie Calculator (RER & DER) | RajPetBox',
-    seoDescription:
-      'Calculate your dog’s estimated daily calorie needs (RER & DER) by weight, life stage, and activity level with the free RajPetBox Dog Calorie Calculator.',
+    relatedSlugs: ['cat-age-calculator', 'cat-food-calculator', 'pet-weight-goal-tracker', 'dog-weight-tracker'],
+    seoTitle: 'Cat Weight Tracker – Feline Weight Log | RajPetBox',
+    seoDescription: 'Track your cat’s weight over time privately in your browser with interactive trend charts on RajPetBox.',
   },
   {
-    id: 'cat-daily-calorie-calculator',
-    slug: 'cat-daily-calorie-calculator',
-    name: 'Cat Daily Calorie Calculator',
-    shortDescription:
-      'Estimate daily feline calorie targets (RER & DER) for indoor adults, active cats, weight management, and growing kittens.',
-    intro:
-      'Determine a practical starting estimate for your cat’s daily energy requirements using veterinary RER and feline life-stage multipliers, along with safe treat-allowance guidance.',
-    primaryCategory: 'pet-nutrition',
-    categories: ['pet-nutrition', 'cat-care', 'pet-health'],
-    group: 'health-nutrition',
-    icon: 'flame',
-    featured: true,
-    isHealthTool: true,
+    id: 'cat-litter-cost-calculator',
+    slug: 'cat-litter-cost-calculator',
+    name: 'Cat Litter Cost Calculator',
+    shortDescription: 'Estimate monthly & annual cat litter usage and spending by box count.',
+    intro: 'Compare clumping clay, silica crystal, pine pellet or tofu litters by bag price, box count and full-change cadence across 10 currencies.',
+    group: 'cat-tools',
+    primaryCategory: 'cat-care-tools',
+    categories: ['cat-care-tools', 'pet-cost-budget-calculators'],
+    petTypes: ['cat'],
+    toolType: 'calculator',
+    icon: 'sparkles',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: false,
+    keywords: ['cat litter', 'litter cost', 'clumping', 'budget', 'annual', 'boxes'],
     status: 'published',
-    formulaTitle: 'Feline RER & DER Energy Calculation',
-    formulaExplanation:
-      'Resting Energy Requirement is computed as RER = 70 × (weight in kg)^0.75. Daily Energy Requirement multiplies RER by a feline life-stage factor: 1.2 for a neutered indoor adult cat, 1.4 for an intact adult, 1.6 for an active adult, 1.0 for weight-prone/inactive cats, and 2.5 for growing kittens.',
-    exampleTitle: 'Example: 4.5 kg Neutered Indoor Cat',
-    exampleSteps: [
-      'Weight: 4.5 kg.',
-      'Calculate RER: 70 × (4.5 ^ 0.75) ≈ 216 kcal/day.',
-      'Apply Neutered Indoor Adult factor (1.2): 216 × 1.2 ≈ 259 kcal/day.',
-      'Suggested daily range (±10%): ~233 to 285 kcal/day; keep treats under ~26 kcal/day.',
-    ],
-    howToUse: [
-      'Enter your cat’s current (or vet-recommended target) weight in kg or lb.',
-      'Select your cat’s life stage and daily activity profile.',
-      'Review RER, estimated DER, ±10% range, and treat calorie limit.',
-      'Transfer your daily kcal estimate to the Cat Food Quantity Calculator to measure wet and dry meals.',
-    ],
-    safetyNotes: [
-      'Feline calorie numbers are informational estimates and do not replace individualized veterinary nutrition guidance.',
-      'Never abruptly restrict a cat’s food intake—sudden calorie deprivation in overweight cats can trigger hepatic lipidosis, a serious liver condition. Always plan feline weight loss with a veterinarian.',
-    ],
+    formulaNote: 'Monthly Kg = (Box Fill kg × Full Changes/mo) + Weekly Top-Ups. Monthly Cost = (Monthly Kg ÷ Bag Weight kg) × Bag Price.',
+    exampleSteps: ['2 boxes, 3.5 kg fill changed 1×/mo + 0.8 kg/wk top-ups.', 'Shows estimated bags/month, monthly total and 12-month spend.'],
+    howToUse: ['Select your currency, number of litter boxes and litter type.', 'Enter bag weight and price from your regular store.', 'Click Calculate to compare monthly and yearly cost.'],
+    safetyNotes: ['Financial estimates depend on local litter pricing, cat habits and scooping frequency.'],
     faqs: [
-      {
-        question: 'How many calories does an average indoor adult cat need?',
-        answer:
-          'Many healthy 4–5 kg (9–11 lb) neutered indoor adult cats require roughly 220 to 280 kcal per day, though metabolism and play activity create wide individual differences.',
-      },
-      {
-        question: 'Why is gradual weight management so important for cats?',
-        answer:
-          'Cats have unique liver metabolism. Rapid fasting or sharp calorie cuts can lead to feline hepatic lipidosis. Veterinarians typically target very gradual, monitored weight loss.',
-      },
-      {
-        question: 'Do kittens need significantly more calories per kilogram?',
-        answer:
-          'Yes. Growing kittens expend substantial energy building bone and muscle, typically needing around 2.0 to 2.5 times their RER until they approach adult size.',
-      },
+      { question: 'How many litter boxes are generally recommended?', answer: 'A common guideline is one box per cat plus one extra box placed in calm, accessible spots.' },
     ],
-    relatedSlugs: [
-      'cat-food-quantity-calculator',
-      'cat-age-calculator',
-      'kitten-growth-tracker',
-      'pet-water-intake-estimator',
-    ],
-    seoTitle: 'Cat Daily Calorie Calculator (Feline RER & DER) | RajPetBox',
-    seoDescription:
-      'Estimate daily calorie needs for indoor cats, active cats, and kittens using established veterinary RER and DER formulas on RajPetBox.',
+    relatedSlugs: ['cat-care-planner', 'pet-monthly-budget-calculator', 'pet-food-cost-calculator', 'pet-annual-expense-calculator'],
+    seoTitle: 'Cat Litter Cost Calculator – Monthly & Yearly Spend | RajPetBox',
+    seoDescription: 'Calculate monthly bags and annual cat litter costs by box count and currency on RajPetBox.',
   },
   {
-    id: 'pet-water-intake-estimator',
-    slug: 'pet-water-intake-estimator',
-    name: 'Pet Water Intake Estimator',
-    shortDescription:
-      'Estimate daily hydration targets in milliliters, fluid ounces, and cups for dogs and cats based on weight, diet, and climate.',
-    intro:
-      'Proper daily hydration supports kidney health, temperature regulation, and digestion. Enter your dog or cat’s weight, diet moisture type, and climate/activity level to estimate daily water requirements.',
-    primaryCategory: 'pet-health',
-    categories: ['pet-health', 'pet-nutrition', 'dog-care', 'cat-care'],
-    group: 'health-nutrition',
-    icon: 'droplets',
-    featured: true,
-    isHealthTool: true,
+    id: 'cat-care-planner',
+    slug: 'cat-care-planner',
+    name: 'Cat Care Planner',
+    shortDescription: 'Organize daily feline feeding, water, litter-scooping and playtime checklists.',
+    intro: 'Keep indoor and multi-cat households running smoothly with a daily interactive checklist covering meals, fresh water, litter care, brushing and interactive play.',
+    group: 'cat-tools',
+    primaryCategory: 'cat-care-tools',
+    categories: ['cat-care-tools', 'feeding-schedule-tools', 'pet-records-management-tools'],
+    petTypes: ['cat'],
+    toolType: 'planner',
+    icon: 'heart',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: false,
+    keywords: ['cat care', 'daily routine', 'checklist', 'litter', 'playtime', 'indoor cat'],
     status: 'published',
-    formulaTitle: 'Veterinary Maintenance Hydration Guideline',
-    formulaExplanation:
-      'Healthy dogs and cats typically require approximately 50 to 60 mL of total water per kilogram of body weight per day (roughly 0.8 to 1.0 fl oz per pound). Active exercise or warm weather increases evaporative water needs by roughly 15–25%. Because canned wet diets contain ~75–80% moisture, pets eating wet food often drink less directly from the water bowl while still achieving total hydration.',
-    exampleTitle: 'Example: 10 kg Dog Eating Dry Kibble in Normal Climate',
-    exampleSteps: [
-      'Enter Weight: 10 kg; Species: Dog; Diet: Dry Kibble; Climate: Mild/Normal.',
-      'Baseline total water: 10 kg × 50–60 mL/kg = 500–600 mL/day.',
-      'Converted to US fluid ounces: ~16.9–20.3 fl oz (~2.1–2.5 cups/day).',
-    ],
-    howToUse: [
-      'Choose Dog or Cat and enter body weight in kg or lb.',
-      'Select whether your pet primarily eats dry kibble, mixed wet/dry, or canned wet food.',
-      'Select normal indoor/mild climate or warm weather / high activity.',
-      'Click Calculate to see total water needs and estimated drinking-bowl volume.',
-    ],
-    safetyNotes: [
-      'Always provide unrestricted access to clean, fresh water unless specifically directed otherwise by a veterinarian.',
-      'Hydration values are general estimates. A sudden increase in thirst/urination or refusal to drink can be an early sign of illness—contact your veterinarian promptly.',
-    ],
+    formulaNote: 'Interactive daily care checklist stored locally in your browser with reset-day and copy options.',
+    exampleSteps: ['Enter cat’s name and select indoor or multi-cat routine.', 'Check off daily care tasks as completed.', 'Reset checkboxes each morning or copy for a cat sitter.'],
+    howToUse: ['Customize care profile and optional custom tasks.', 'Check off meals, water refresh, litter scooping and play.', 'Copy the clean checklist whenever leaving home.'],
+    safetyNotes: ['Changes in litter box habits or sudden hiding should be evaluated promptly by a veterinarian.'],
     faqs: [
-      {
-        question: 'Why does my cat drink less from the bowl when eating wet food?',
-        answer:
-          'Wet canned food is typically 75–80% water, supplying a substantial share of your cat’s daily fluid intake directly through meals.',
-      },
-      {
-        question: 'When should I worry about my pet drinking too much water?',
-        answer:
-          'Consistently drinking far above normal maintenance levels (often over 100 mL/kg/day) or sudden changes in urination frequency should be evaluated by a veterinarian.',
-      },
-      {
-        question: 'How often should pet water bowls be refreshed?',
-        answer:
-          'Rinse and refill bowls with fresh water at least once or twice daily, and wash bowls regularly with mild soap to prevent biofilm buildup.',
-      },
+      { question: 'Is my custom checklist saved?', answer: 'Yes. Tasks and check-offs stay safely in your browser’s localStorage.' },
     ],
-    relatedSlugs: [
-      'dog-daily-calorie-calculator',
-      'cat-daily-calorie-calculator',
-      'pet-feeding-schedule-planner',
-      'pet-travel-checklist-generator',
-    ],
-    seoTitle: 'Pet Water Intake Estimator (Dogs & Cats Hydration) | RajPetBox',
-    seoDescription:
-      'Estimate daily water intake in mL, fl oz, and cups for dogs and cats based on weight, wet or dry diet, and climate with RajPetBox.',
+    relatedSlugs: ['cat-food-calculator', 'cat-litter-cost-calculator', 'pet-feeding-schedule-planner', 'pet-grooming-schedule-planner'],
+    seoTitle: 'Cat Care Planner – Daily Feline Checklist | RajPetBox',
+    seoDescription: 'Create and track daily cat feeding, hydration, litter and enrichment routines privately on RajPetBox.',
   },
 
-  // =========================================================================
-  // PET CARE & PLANNING TOOLS (7 - 12)
-  // =========================================================================
+  // ======================== NUTRITION & FEEDING (16–20) ========================
   {
-    id: 'dog-food-quantity-calculator',
-    slug: 'dog-food-quantity-calculator',
-    name: 'Dog Food Quantity Calculator',
-    shortDescription:
-      'Convert your dog’s daily calorie target and your actual dog food bag label (kcal/cup or kcal/100g) into exact meal portions.',
-    intro:
-      'Dog foods vary dramatically in calorie density—from under 300 kcal/cup to over 500 kcal/cup. Enter your dog’s calorie target and the exact calorie content printed on your dog food label to calculate daily and per-meal quantities.',
-    primaryCategory: 'pet-nutrition',
-    categories: ['pet-nutrition', 'dog-care'],
-    group: 'care-planning',
-    icon: 'utensils',
-    featured: false,
-    isHealthTool: true,
+    id: 'pet-calorie-calculator',
+    slug: 'pet-calorie-calculator',
+    name: 'Pet Calorie Calculator',
+    shortDescription: 'Estimate daily RER & DER calories for dogs and cats by life stage.',
+    intro: 'Calculate evidence-based Resting Energy Requirement (RER) and Daily Energy Requirement (DER) ranges along with the recommended 10% treat calorie cap.',
+    group: 'nutrition-feeding',
+    primaryCategory: 'pet-food-nutrition-tools',
+    categories: ['pet-food-nutrition-tools', 'pet-health-calculators', 'dog-care-tools', 'cat-care-tools'],
+    petTypes: ['dog', 'cat', 'all'],
+    toolType: 'calculator',
+    icon: 'flame',
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: true,
+    keywords: ['calorie', 'RER', 'DER', 'kcal', 'diet', 'nutrition', 'dog', 'cat'],
     status: 'published',
-    formulaTitle: 'Label-Based Food Portion Equation',
-    formulaExplanation:
-      'Daily food amount is calculated directly from your entered food label values: Daily Cups = Target Daily Calories ÷ Label kcal per cup (or Daily Grams = (Target Daily Calories ÷ Label kcal per 100g) × 100). Dividing by your chosen meals per day gives the exact per-meal portion, and dividing bag weight by daily grams estimates how many days one bag will last.',
-    exampleTitle: 'Example: 850 kcal/day Target with 380 kcal/cup Food',
-    exampleSteps: [
-      'Enter Daily Calorie Target: 850 kcal/day.',
-      'Enter Food Bag Calorie Density: 380 kcal per cup (with 105 g per cup from label).',
-      'Select 2 meals per day and a 12 kg food bag.',
-      'Daily Total: 2.24 cups (235 g/day) → 1.12 cups (117 g) per meal. One 12 kg bag lasts ~51 days.',
-    ],
-    howToUse: [
-      'Locate the "Calorie Content (ME)" panel on your dog food packaging (kcal/cup or kcal/kg).',
-      'Enter your dog’s daily calorie target (use our Dog Daily Calorie Calculator first if needed).',
-      'Enter the food’s calorie density, optional grams per cup, meals per day, and bag size.',
-      'Click Calculate to get exact daily, per-meal, weekly, and bag-duration figures.',
-    ],
-    safetyNotes: [
-      'All food quantities are calculated strictly from the calorie target and food label figures you enter.',
-      'No generic feeding portion fits every dog—always cross-check against your food brand’s feeding chart, monitor body condition, and consult your veterinarian.',
-      'When switching diets, transition gradually over 7–10 days to reduce digestive upset.',
-    ],
+    formulaNote: 'RER = 70 × (weight in kg)^0.75. DER = RER × life-stage factor. Shows ±10% range and ≤10% treat allowance.',
+    exampleSteps: ['Select Dog or Cat, enter weight in kg or lb.', 'Pick life stage (e.g. Neutered Adult).', 'Review RER, estimated DER and treat allowance.'],
+    howToUse: ['Choose species, weight unit and body weight.', 'Select the matching activity/life-stage profile.', 'Transfer DER into Dog Food or Cat Food Calculator.'],
+    safetyNotes: ['Calorie outputs are starting estimates only—individual metabolism varies widely.', 'Confirm weight-loss diets with a licensed veterinarian.'],
     faqs: [
-      {
-        question: 'Where do I find kcal per cup or kcal per kg on my dog food bag?',
-        answer:
-          'Look near the Guaranteed Analysis or Feeding Guidelines box on the back or side of the bag for a line labeled "Calorie Content (ME Calculated)" listing kcal/kg and kcal/cup.',
-      },
-      {
-        question: 'Is weighing kibble in grams more accurate than using a measuring cup?',
-        answer:
-          'Yes. Studies show scoop-and-cup measurements can vary by 15–30%, whereas a digital kitchen gram scale provides consistent day-to-day portions.',
-      },
-      {
-        question: 'Should I adjust food amount if I give training treats?',
-        answer:
-          'Yes. Subtract treat calories from your daily target (keeping treats under 10% of daily calories) before calculating main meal portions.',
-      },
+      { question: 'What is the difference between RER and DER?', answer: 'RER is baseline resting energy; DER adjusts RER for daily activity, neutering or growth.' },
     ],
-    relatedSlugs: [
-      'dog-daily-calorie-calculator',
-      'cat-food-quantity-calculator',
-      'pet-feeding-schedule-planner',
-      'monthly-pet-expense-calculator',
-    ],
-    seoTitle: 'Dog Food Quantity Calculator – Label-Based Cups & Grams | RajPetBox',
-    seoDescription:
-      'Calculate daily and per-meal dog food portions in cups and grams using your actual dog food label kcal values and bag weight on RajPetBox.',
-  },
-  {
-    id: 'cat-food-quantity-calculator',
-    slug: 'cat-food-quantity-calculator',
-    name: 'Cat Food Quantity Calculator',
-    shortDescription:
-      'Calculate dry kibble grams/cups and wet food cans/pouches per day from your cat food label’s exact calorie information.',
-    intro:
-      'Whether your cat eats dry food, wet cans/pouches, or a mixed combination, enter your cat’s daily calorie goal and your food labels’ exact kcal counts to calculate balanced daily and per-meal portions.',
-    primaryCategory: 'pet-nutrition',
-    categories: ['pet-nutrition', 'cat-care'],
-    group: 'care-planning',
-    icon: 'utensils-crossed',
-    featured: false,
-    isHealthTool: true,
-    status: 'published',
-    formulaTitle: 'Mixed & Single-Format Feline Label Calculation',
-    formulaExplanation:
-      'Your daily calorie target is split according to your chosen wet-vs-dry ratio (e.g. 50% wet / 50% dry, or 100% single format). Wet cans/pouches per day = Wet Calorie Share ÷ Label kcal per can. Dry grams = (Dry Calorie Share ÷ Label kcal per 100g) × 100 (or Dry Cups = Dry Calorie Share ÷ Label kcal per cup).',
-    exampleTitle: 'Example: 250 kcal/day Mixed Feeding (50% Wet / 50% Dry)',
-    exampleSteps: [
-      'Enter Daily Calorie Target: 250 kcal/day; Feeding Mode: Mixed (50% Wet, 50% Dry).',
-      'Enter Wet Can Label: 85 kcal per can/pouch.',
-      'Enter Dry Food Label: 400 kcal per 100g (or 400 kcal/cup).',
-      'Result: ~1.47 cans wet food/day (125 kcal) + ~31 g dry food/day (125 kcal).',
-    ],
-    howToUse: [
-      'Enter your cat’s daily calorie target (check our Cat Daily Calorie Calculator if unsure).',
-      'Choose Dry Only, Wet Only, or Mixed Wet + Dry feeding.',
-      'Type in the exact kcal per can/pouch and/or kcal per 100g/cup printed on your cat food packaging.',
-      'Select meals per day to view daily totals, per-meal breakdowns, and 30-day supply estimates.',
-    ],
-    safetyNotes: [
-      'Portion figures depend entirely on the food label values and calorie target you enter.',
-      'Always verify with your cat food manufacturer’s guidelines and your veterinarian, especially for kittens, senior cats, or prescription diets.',
-    ],
-    faqs: [
-      {
-        question: 'Can I feed both wet and dry food to my cat?',
-        answer:
-          'Many cat owners use mixed feeding so their cat benefits from the hydration in wet food alongside the convenience of measured dry kibble. Using label calories ensures total daily intake stays balanced.',
-      },
-      {
-        question: 'Why do different 3 oz (85 g) cat food cans have different calorie counts?',
-        answer:
-          'Pâté, gravy, mousse, and protein/fat percentages vary widely across recipes—an 85 g can might contain anywhere from 60 kcal to over 110 kcal, which is why reading each label matters.',
-      },
-    ],
-    relatedSlugs: [
-      'cat-daily-calorie-calculator',
-      'dog-food-quantity-calculator',
-      'pet-feeding-schedule-planner',
-      'pet-water-intake-estimator',
-    ],
-    seoTitle: 'Cat Food Quantity Calculator – Wet & Dry Label Portions | RajPetBox',
-    seoDescription:
-      'Calculate exact wet cans, dry grams, and cups per meal using your cat food label calorie values with RajPetBox’s free Cat Food Quantity Calculator.',
+    relatedSlugs: ['dog-food-calculator', 'cat-food-calculator', 'pet-treat-portion-calculator', 'pet-water-intake-estimator'],
+    seoTitle: 'Pet Calorie Calculator (Dog & Cat RER/DER) | RajPetBox',
+    seoDescription: 'Estimate daily calorie needs (RER & DER) for dogs and cats by weight, life stage and activity on RajPetBox.',
   },
   {
     id: 'pet-feeding-schedule-planner',
     slug: 'pet-feeding-schedule-planner',
     name: 'Pet Feeding Schedule Planner',
-    shortDescription:
-      'Build a structured daily meal, water-refresh, and walk/play timetable spaced evenly between your wake-up and bedtime.',
-    intro:
-      'Consistent meal times support calm behavior, predictable potty breaks, and accurate portion tracking. Enter your pet’s routine window, meal count, and optional daily portion to generate a shareable daily feeding timetable.',
-    primaryCategory: 'pet-planning',
-    categories: ['pet-planning', 'pet-nutrition', 'dog-care', 'cat-care'],
-    group: 'care-planning',
-    icon: 'clock',
-    featured: false,
-    isHealthTool: false,
+    shortDescription: 'Generate evenly spaced daily meal, water and enrichment timetables.',
+    intro: 'Build a predictable daily feeding routine for dogs, cats or small pets with optional per-meal portion splits and water-refresh reminders.',
+    group: 'nutrition-feeding',
+    primaryCategory: 'feeding-schedule-tools',
+    categories: ['feeding-schedule-tools', 'pet-food-nutrition-tools', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'planner',
+    icon: 'calendar-clock',
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: false,
+    keywords: ['feeding schedule', 'meal plan', 'timetable', 'daily routine', 'small pet', 'portions'],
     status: 'published',
-    formulaTitle: 'Evenly Spaced Daily Routine Scheduler',
-    formulaExplanation:
-      'The planner calculates total waking hours between your first meal time and evening meal cutoff, distributes 2 to 5 meals evenly across the day, divides any entered daily portion equally per meal, and slots fresh water checks and post-meal activity reminders.',
-    exampleTitle: 'Example: Adult Dog on 2 Meals/Day (07:30 – 19:30)',
-    exampleSteps: [
-      'Enter Pet Name: Bruno; Species: Dog; Meals per Day: 2.',
-      'Set First Meal: 07:30 and Last Meal: 19:30; Daily Portion: 240 g.',
-      'Generated Schedule: 07:30 Morning Meal (120 g) + Fresh Water, 13:30 Midday Water Refresh, 19:30 Evening Meal (120 g) + Water Check.',
-    ],
-    howToUse: [
-      'Enter your pet’s name, species, and life stage.',
-      'Select how many meals per day (2 to 5) along with preferred first and last meal times.',
-      'Optionally enter total daily food amount (grams, cups, or cans) to auto-split per meal.',
-      'Click Build Schedule to generate, save locally in your browser, or copy for family members and pet sitters.',
-    ],
-    safetyNotes: [
-      'Meal frequency needs vary by age and health (young puppies/kittens and pets with certain medical conditions often need more frequent small meals).',
-      'For deep-chested large-breed dogs, ask your veterinarian about safe rest intervals before and after vigorous exercise around meals.',
-    ],
+    formulaNote: 'Evenly spaces 2–5 meals between first and final meal times and divides any entered daily portion equally.',
+    exampleSteps: ['Choose Dog/Cat/Small Pet, 2 meals/day, 07:30–19:30, 240 g total.', 'Generates 7:30 AM (120 g), midday water check, and 7:30 PM (120 g).'],
+    howToUse: ['Enter pet name, species and meals per day.', 'Set preferred morning/evening feeding window.', 'Click Build Schedule and copy for family or sitters.'],
+    safetyNotes: ['Young puppies, kittens and certain medical cases often need smaller, more frequent meals—check with your veterinarian.'],
     faqs: [
-      {
-        question: 'How many times a day should adult dogs and cats eat?',
-        answer:
-          'Many adult dogs do well on 2 measured meals per day, while many cats prefer 2 to 4 smaller scheduled meals. Young puppies and kittens typically require 3 to 4 meals daily.',
-      },
-      {
-        question: 'Is my saved feeding schedule uploaded to any server?',
-        answer:
-          'No. Your schedule is saved only inside your browser’s local storage and can be copied or reset anytime.',
-      },
+      { question: 'Can I use this for rabbits or guinea pigs?', answer: 'Yes. Select Small Pet to schedule fresh pellets/greens and hay/water checks.' },
     ],
-    relatedSlugs: [
-      'dog-food-quantity-calculator',
-      'cat-food-quantity-calculator',
-      'pet-medication-schedule-reminder',
-      'pet-water-intake-estimator',
-    ],
-    seoTitle: 'Pet Feeding Schedule Planner – Daily Meal Timetable | RajPetBox',
-    seoDescription:
-      'Create a balanced daily pet feeding, hydration, and routine schedule for dogs and cats with automatic per-meal portion splits on RajPetBox.',
+    relatedSlugs: ['pet-calorie-calculator', 'dog-food-calculator', 'cat-food-calculator', 'pet-water-intake-estimator'],
+    seoTitle: 'Pet Feeding Schedule Planner | RajPetBox',
+    seoDescription: 'Create evenly spaced daily feeding, hydration and play schedules for dogs, cats and small pets on RajPetBox.',
   },
   {
-    id: 'puppy-growth-tracker',
-    slug: 'puppy-growth-tracker',
-    name: 'Puppy Growth Tracker',
-    shortDescription:
-      'Log puppy weigh-ins, visualize growth trends, and estimate a projected adult weight range by breed size and age in weeks.',
-    intro:
-      'Puppies grow quickly—and at very different paces depending on whether they are toy, small, medium, large, or giant breeds. Log weekly weights locally in your browser to track steady gain and see a broad adult-weight projection.',
-    primaryCategory: 'pet-growth',
-    categories: ['pet-growth', 'dog-care'],
-    group: 'care-planning',
-    icon: 'trending-up',
-    featured: false,
-    isHealthTool: true,
+    id: 'pet-food-cost-calculator',
+    slug: 'pet-food-cost-calculator',
+    name: 'Pet Food Cost Calculator',
+    shortDescription: 'Calculate cost per day, per month, per year and days per food bag.',
+    intro: 'Compare pet food brands accurately by entering bag/can price, package size and daily feeding grams across 10 currencies.',
+    group: 'nutrition-feeding',
+    primaryCategory: 'pet-food-nutrition-tools',
+    categories: ['pet-food-nutrition-tools', 'pet-cost-budget-calculators', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'calculator',
+    icon: 'receipt',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: false,
+    keywords: ['food cost', 'price per day', 'bag duration', 'compare food', 'budget'],
     status: 'published',
-    formulaTitle: 'Size-Specific Puppy Growth Curve Projection',
-    formulaExplanation:
-      'Different breed sizes reach adult weight milestones on distinct timelines: Toy/Small breeds often reach ~50% of adult weight around 14–16 weeks and mature near 9–12 months; Medium breeds hit ~50% near 18–20 weeks; Large breeds near 22–24 weeks; Giant breeds near 26 weeks and mature up to 18–24 months. Projected Adult Weight = Current Weight ÷ Estimated % of Adult Weight at Current Age, presented as a ±12% practical range.',
-    exampleTitle: 'Example: 16-Week-Old Medium Breed Puppy (7.5 kg)',
-    exampleSteps: [
-      'Select Breed Size: Medium; Age: 16 weeks; Current Weight: 7.5 kg.',
-      'At 16 weeks, a medium puppy is typically near ~42–46% of adult weight.',
-      'Estimated Adult Weight Range: ~15.5 to 19.2 kg (broad estimate for planning).',
-    ],
-    howToUse: [
-      'Choose your puppy’s expected adult size class (Toy, Small, Medium, Large, or Giant).',
-      'Enter current age in weeks (6–78 weeks) and current weight in kg or lb.',
-      'Click Calculate & Add to Log to view the adult weight range and plot your weigh-in history.',
-      'Log new weigh-ins every 1–2 weeks to monitor average weekly weight gain.',
-    ],
-    safetyNotes: [
-      'Adult weight estimates for mixed-breed or young puppies are broad approximations and can vary considerably.',
-      'Rapid excess weight gain in large- and giant-breed puppies can stress developing joints—discuss growth rate and large-breed puppy diets with your veterinarian.',
-    ],
+    formulaNote: 'Days per Bag = Bag Grams ÷ Daily Grams. Cost/Day = Bag Price ÷ Days per Bag. Monthly = Cost/Day × 30.44.',
+    exampleSteps: ['Enter 10 kg bag at $55 and 220 g/day feeding.', 'Bag lasts 45 days → ~$1.22/day, ~$37.20/month, ~$446/year.'],
+    howToUse: ['Choose your currency.', 'Enter bag weight (kg or lb), price and daily grams served.', 'Compare monthly and yearly food spend instantly.'],
+    safetyNotes: ['Higher-cost diets may have higher calorie density (requiring fewer grams/day)—always compare by daily feeding cost, not bag sticker price alone.'],
     faqs: [
-      {
-        question: 'How accurate are puppy adult weight calculators?',
-        answer:
-          'They offer a helpful ballpark estimate, especially for purebred puppies after 14–16 weeks of age. Mixed-breed puppies can deviate significantly depending on which parent traits dominate.',
-      },
-      {
-        question: 'How often should I weigh my growing puppy?',
-        answer:
-          'Weighing every 1 to 2 weeks during the first 6 months and monthly thereafter provides clear, helpful trend data for your veterinarian.',
-      },
+      { question: 'Does this work for hay or pellet bags for small pets?', answer: 'Yes! Simply enter the pellet/hay bag weight and daily grams consumed.' },
     ],
-    relatedSlugs: [
-      'kitten-growth-tracker',
-      'pet-weight-tracker',
-      'dog-daily-calorie-calculator',
-      'dog-age-calculator',
-    ],
-    seoTitle: 'Puppy Growth Tracker & Adult Weight Estimator | RajPetBox',
-    seoDescription:
-      'Track your puppy’s weekly weight gain, chart growth locally in your browser, and estimate adult dog weight by breed size on RajPetBox.',
+    relatedSlugs: ['dog-food-calculator', 'cat-food-calculator', 'pet-monthly-budget-calculator', 'pet-annual-expense-calculator'],
+    seoTitle: 'Pet Food Cost Calculator – Daily & Monthly Spend | RajPetBox',
+    seoDescription: 'Calculate pet food cost per day, month, year and days per bag across 10 global currencies on RajPetBox.',
   },
   {
-    id: 'kitten-growth-tracker',
-    slug: 'kitten-growth-tracker',
-    name: 'Kitten Growth Tracker',
-    shortDescription:
-      'Log kitten weight in grams or ounces, check general weekly milestone ranges, and visualize early growth trends.',
-    intro:
-      'Steady weekly weight gain is one of the clearest signs of healthy kitten development. Record weigh-ins in grams, ounces, or pounds to monitor growth velocity and keep organized notes for veterinary checkups.',
-    primaryCategory: 'pet-growth',
-    categories: ['pet-growth', 'cat-care'],
-    group: 'care-planning',
-    icon: 'sparkles',
-    featured: false,
-    isHealthTool: true,
+    id: 'pet-water-intake-estimator',
+    slug: 'pet-water-intake-estimator',
+    name: 'Pet Water Intake Estimator',
+    shortDescription: 'Estimate daily hydration targets in mL, fl oz and cups by diet and climate.',
+    intro: 'Support healthy daily hydration by estimating total maintenance water and approximate bowl-drinking share for dry, mixed or wet diets.',
+    group: 'nutrition-feeding',
+    primaryCategory: 'pet-food-nutrition-tools',
+    categories: ['pet-food-nutrition-tools', 'pet-health-calculators', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'calculator',
+    icon: 'droplets',
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: true,
+    keywords: ['water', 'hydration', 'ml', 'oz', 'drinking', 'wet food', 'dry food'],
     status: 'published',
-    formulaTitle: 'General Feline Kitten Milestone Reference',
-    formulaExplanation:
-      'Healthy kittens typically weigh ~90–115 g at birth and often gain roughly 90–110 g per week (about 10–15 g per day) during their first 16–20 weeks—commonly averaging around 450 g (1 lb) per month of age through month 4–5 before tapering toward adult frame size (typically 3.5–5.5 kg depending on breed and sex).',
-    exampleTitle: 'Example: 10-Week-Old Kitten Weighing 1,050 g',
-    exampleSteps: [
-      'Enter Age: 10 weeks; Current Weight: 1050 g.',
-      'General reference band for 10 weeks: ~950–1,250 g.',
-      'Result: Within general educational milestone range; add weigh-ins weekly to track steady upward gain.',
-    ],
-    howToUse: [
-      'Enter your kitten’s name, age in weeks (1–52 weeks), and weight in grams, ounces, or pounds.',
-      'Click Evaluate & Log to compare against broad educational reference ranges and save the weigh-in locally.',
-      'Review the growth chart and calculated weekly gain rate as you record follow-up weigh-ins.',
-    ],
-    safetyNotes: [
-      'Kitten milestone bands are general educational references and vary by breed (for example, Maine Coons grow larger and longer than smaller shorthair breeds).',
-      'Any weight loss, flat weight over several days in young kittens, or lethargy requires prompt veterinary evaluation.',
-    ],
+    formulaNote: 'Maintenance range ~50–60 mL/kg/day (dogs), ~45–60 mL/kg/day (cats), ~60–100 mL/kg/day (small herbivores), adjusted for warm weather.',
+    exampleSteps: ['10 kg dog on dry kibble in mild weather.', 'Estimated total daily water: 500–600 mL (~17–20 fl oz).'],
+    howToUse: ['Choose species, weight, unit, diet moisture type and climate.', 'Click Estimate to review total water and bowl volume.'],
+    safetyNotes: ['Always provide unlimited clean fresh water.', 'Sudden excess thirst, frequent urination or refusal to drink should be evaluated by a veterinarian.'],
     faqs: [
-      {
-        question: 'How fast should a healthy kitten gain weight?',
-        answer:
-          'Many young kittens gain around 10–15 grams per day (roughly 70–110 grams per week) during their first few months. Consistent upward trends matter more than any single day’s reading.',
-      },
-      {
-        question: 'What scale is best for weighing a kitten?',
-        answer:
-          'A flat digital kitchen gram scale with a small bowl or towel (tared to zero first) gives far better precision than a bathroom scale.',
-      },
+      { question: 'Why do wet-fed pets drink less from the bowl?', answer: 'Wet canned food is roughly 75–80% water, supplying much of daily hydration through meals.' },
     ],
-    relatedSlugs: [
-      'puppy-growth-tracker',
-      'pet-weight-tracker',
-      'cat-daily-calorie-calculator',
-      'cat-age-calculator',
-    ],
-    seoTitle: 'Kitten Growth Tracker – Weekly Weight Log & Chart | RajPetBox',
-    seoDescription:
-      'Track kitten weight gain in grams or ounces, view educational milestone ranges, and chart growth locally in your browser on RajPetBox.',
+    relatedSlugs: ['pet-calorie-calculator', 'pet-feeding-schedule-planner', 'pet-travel-checklist-planner', 'pet-health-record-organizer'],
+    seoTitle: 'Pet Water Intake Estimator – Hydration Needs | RajPetBox',
+    seoDescription: 'Estimate daily water intake in mL, fl oz and cups for dogs, cats and small pets on RajPetBox.',
   },
   {
-    id: 'pet-weight-tracker',
-    slug: 'pet-weight-tracker',
-    name: 'Pet Weight Tracker',
-    shortDescription:
-      'Log dated weight entries for dogs or cats, track total and weekly changes, compare to a vet goal, and export summaries.',
-    intro:
-      'Gradual weight changes are easy to miss day to day. Use this private, browser-saved weight tracker to log dated weigh-ins, visualize trends on an interactive chart, and bring clear numbers to your next veterinary visit.',
-    primaryCategory: 'pet-growth',
-    categories: ['pet-growth', 'pet-health', 'dog-care', 'cat-care'],
-    group: 'care-planning',
-    icon: 'scale',
-    featured: false,
-    isHealthTool: true,
+    id: 'pet-treat-portion-calculator',
+    slug: 'pet-treat-portion-calculator',
+    name: 'Pet Treat Portion Calculator',
+    shortDescription: 'Find your pet’s safe 10% daily treat calorie limit and max treat pieces.',
+    intro: 'Veterinary nutritionists typically recommend keeping treats under 10% of total daily calories so the main balanced diet isn’t diluted. Calculate exact piece limits from your treat label.',
+    group: 'nutrition-feeding',
+    primaryCategory: 'pet-food-nutrition-tools',
+    categories: ['pet-food-nutrition-tools', 'dog-care-tools', 'cat-care-tools'],
+    petTypes: ['dog', 'cat', 'all'],
+    toolType: 'calculator',
+    icon: 'cookie',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: true,
+    keywords: ['treats', 'snacks', '10% rule', 'training treats', 'calories', 'portions'],
     status: 'published',
-    formulaTitle: 'Longitudinal Weight Change & Weekly Rate Formulas',
-    formulaExplanation:
-      'Total Change = Latest Weight − Starting Weight. Percentage Change = ((Latest − Start) ÷ Start) × 100. Weekly Trend Rate = (Latest − Previous) ÷ ((Days Elapsed) ÷ 7). Distance to Target compares your latest weigh-in to your optional veterinarian-provided target weight.',
-    exampleTitle: 'Example: Tracking a 4-Week Weight Check Routine',
-    exampleSteps: [
-      'Enter Pet Name, Unit (kg or lb), and optional Vet Target Weight.',
-      'Add dated weight entries (e.g., Week 1: 14.8 kg, Week 4: 14.4 kg).',
-      'Tracker computes -0.4 kg total (-2.7%), average weekly rate, and renders a clear trend line.',
-    ],
-    howToUse: [
-      'Set your pet’s name, species, preferred unit (kg or lb), and optional vet target weight.',
-      'Enter a date, weight reading, and brief note (e.g., "Morning weigh-in"), then click Add Entry.',
-      'Review the summary metrics, interactive SVG trend chart, and history table.',
-      'Use Copy Summary to paste your pet’s weight log into notes or veterinary visit records.',
-    ],
-    safetyNotes: [
-      'Safe supervised weight loss in dogs and cats is typically very gradual (often ~0.5% to 2% of body weight per week depending on species and veterinary plan).',
-      'Unexplained weight loss or sudden weight gain should always be evaluated by a licensed veterinarian.',
-    ],
+    formulaNote: 'Max Treat Calories = Daily Calorie Target × 0.10. Max Pieces = Floor(Max Treat kcal ÷ Label kcal/treat).',
+    exampleSteps: ['Daily target: 800 kcal → 10% cap = 80 kcal/day.', 'With 12 kcal per training biscuit → up to 6 treats/day.'],
+    howToUse: ['Enter your pet’s daily calorie target.', 'Check your treat packet for kcal per treat/piece.', 'Review daily max treat count and adjusted main-meal kcal.'],
+    safetyNotes: ['Treat counts are general estimates. Avoid foods toxic to pets (chocolate, xylitol, grapes, onions, garlic).'],
     faqs: [
-      {
-        question: 'Where is my pet’s weight log stored?',
-        answer:
-          'All entries are stored exclusively in your own browser’s localStorage. RajPetBox never uploads your pet’s records to external servers.',
-      },
-      {
-        question: 'Can I switch between kilograms and pounds?',
-        answer:
-          'Yes. Switching units automatically displays your logged measurements in the selected unit cleanly.',
-      },
+      { question: 'Should training rewards count inside the 10% cap?', answer: 'Yes! Using tiny soft training bits or reserved kibble helps reward frequently without overfeeding.' },
     ],
-    relatedSlugs: [
-      'pet-bmi-body-condition-estimator',
-      'puppy-growth-tracker',
-      'kitten-growth-tracker',
-      'dog-daily-calorie-calculator',
-    ],
-    seoTitle: 'Pet Weight Tracker – Dog & Cat Weight Log Chart | RajPetBox',
-    seoDescription:
-      'Track your dog or cat’s weight over time with browser-saved entries, trend charts, and vet-ready summaries using the free RajPetBox Pet Weight Tracker.',
+    relatedSlugs: ['pet-calorie-calculator', 'dog-food-calculator', 'cat-food-calculator', 'pet-weight-goal-tracker'],
+    seoTitle: 'Pet Treat Portion Calculator – 10% Treat Rule | RajPetBox',
+    seoDescription: 'Calculate safe daily treat calories and maximum pieces per day using your treat label on RajPetBox.',
   },
 
-  // =========================================================================
-  // PET EXPENSE & MANAGEMENT TOOLS (13 - 18)
-  // =========================================================================
+  // ======================== GROOMING & ACTIVITY (21–25) ========================
   {
-    id: 'monthly-pet-expense-calculator',
-    slug: 'monthly-pet-expense-calculator',
-    name: 'Monthly Pet Expense Calculator',
-    shortDescription:
-      'Break down recurring monthly pet spending across food, treats, litter, grooming, preventive care, insurance, and daycare.',
-    intro:
-      'Build a realistic monthly pet care budget in seconds. Enter your monthly estimates across key care categories to see total monthly spending, daily cost, annual projection, and category percentage shares.',
-    primaryCategory: 'pet-expenses',
-    categories: ['pet-expenses'],
-    group: 'expense-management',
+    id: 'pet-grooming-schedule-planner',
+    slug: 'pet-grooming-schedule-planner',
+    name: 'Pet Grooming Schedule Planner',
+    shortDescription: 'Generate custom brushing, nail-trim, ear-check and dental-care intervals.',
+    intro: 'Tailor a calm home grooming routine based on your pet’s species, coat length and shedding profile so knots, overgrown nails and dirt never sneak up on you.',
+    group: 'grooming-activity',
+    primaryCategory: 'pet-grooming-tools',
+    categories: ['pet-grooming-tools', 'dog-care-tools', 'cat-care-tools', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'planner',
+    icon: 'scissors',
+    popular: true,
+    recentlyAdded: true,
+    isHealthEstimate: false,
+    keywords: ['grooming', 'brushing', 'nail trim', 'coat', 'shedding', 'ear cleaning', 'dental'],
+    status: 'published',
+    formulaNote: 'Assigns educational coat-maintenance intervals (brushing, bathing, nails, ears, teeth) from your coat-type selections.',
+    exampleSteps: ['Select Dog, Long/Curly coat, Indoor/Outdoor.', 'Generates brushing (every 1–2 days), professional trim (every 6–8 weeks) and nail checks (every 2–4 weeks).'],
+    howToUse: ['Select species, coat type and lifestyle.', 'Click Build Grooming Plan and copy reminders to your calendar.'],
+    safetyNotes: ['Be gentle around mats, ears and nail quicks. Never bathe rabbits routinely unless instructed by a veterinarian.'],
+    faqs: [
+      { question: 'How often should pet nails be checked?', answer: 'Typically every 2–4 weeks; if nails click loudly on hard floors, a careful trim is likely due.' },
+    ],
+    relatedSlugs: ['pet-bathing-schedule-planner', 'cat-care-planner', 'dog-walking-planner', 'pet-monthly-budget-calculator'],
+    seoTitle: 'Pet Grooming Schedule Planner | RajPetBox',
+    seoDescription: 'Build tailored brushing, nail trim, ear check and coat care schedules by pet coat type on RajPetBox.',
+  },
+  {
+    id: 'pet-bathing-schedule-planner',
+    slug: 'pet-bathing-schedule-planner',
+    name: 'Pet Bathing Schedule Planner',
+    shortDescription: 'Calculate next bath date and coat-friendly wash cadence for your pet.',
+    intro: 'Avoid over-bathing (which dries skin) or waiting too long by selecting coat type, skin sensitivity and outdoor lifestyle to plan your next bath date.',
+    group: 'grooming-activity',
+    primaryCategory: 'pet-grooming-tools',
+    categories: ['pet-grooming-tools', 'dog-care-tools', 'cat-care-tools'],
+    petTypes: ['dog', 'cat', 'all'],
+    toolType: 'planner',
+    icon: 'bath',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: false,
+    keywords: ['bath', 'bathing', 'shampoo', 'wash', 'coat', 'skin', 'next bath'],
+    status: 'published',
+    formulaNote: 'Adds recommended coat-based week interval to your last bath date to show your upcoming bath reminder.',
+    exampleSteps: ['Dog with Double/Medium coat, Normal skin, Last bath 3 weeks ago.', 'Shows next bath date and gentle coat tips.'],
+    howToUse: ['Choose species, coat type, skin note and last bath date.', 'Click Calculate Bath Plan to get your next scheduled wash date.'],
+    safetyNotes: ['Use only pet-specific shampoos—human shampoos disrupt skin pH. For skin rashes or infections, consult a veterinarian before bathing.'],
+    faqs: [
+      { question: 'Do healthy indoor cats need regular baths?', answer: 'Most healthy short-haired indoor cats self-groom effectively and rarely need water baths unless soiled or advised by a vet.' },
+    ],
+    relatedSlugs: ['pet-grooming-schedule-planner', 'cat-care-planner', 'pet-symptom-journal', 'pet-vet-visit-planner'],
+    seoTitle: 'Pet Bathing Schedule Planner – Next Bath Date | RajPetBox',
+    seoDescription: 'Plan coat-friendly pet bathing intervals and calculate your next bath date on RajPetBox.',
+  },
+  {
+    id: 'pet-exercise-planner',
+    slug: 'pet-exercise-planner',
+    name: 'Pet Exercise Planner',
+    shortDescription: 'Plan weekly active minutes combining walks, play and mental enrichment.',
+    intro: 'Balance physical exercise and calm brain-game enrichment across all seven days of the week for dogs, cats or energetic small pets.',
+    group: 'grooming-activity',
+    primaryCategory: 'pet-exercise-activity-tools',
+    categories: ['pet-exercise-activity-tools', 'dog-care-tools', 'cat-care-tools', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'planner',
+    icon: 'dumbbell',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: true,
+    keywords: ['exercise', 'fitness', 'play', 'enrichment', 'weekly plan', 'minutes'],
+    status: 'published',
+    formulaNote: 'Calculates daily and weekly target minutes from species, life stage and energy level, distributing physical and mental play.',
+    exampleSteps: ['Active Adult Dog → ~75 min/day (525 min/week) split across walks, fetch and scent puzzles.'],
+    howToUse: ['Select species, age stage and energy profile.', 'Review your custom 7-day movement & enrichment balance.'],
+    safetyNotes: ['Introduce new exercise routines gradually and check with your veterinarian if your pet is overweight or has joint/heart concerns.'],
+    faqs: [
+      { question: 'Why include mental enrichment minutes?', answer: 'Sniffing, puzzle feeders and short training sessions tire pets productively without excessive joint strain.' },
+    ],
+    relatedSlugs: ['dog-walking-planner', 'pet-activity-tracker', 'pet-weight-goal-tracker', 'pet-calorie-calculator'],
+    seoTitle: 'Pet Exercise Planner – Weekly Activity & Play | RajPetBox',
+    seoDescription: 'Plan balanced weekly exercise, walking and mental enrichment minutes for dogs, cats and small pets on RajPetBox.',
+  },
+  {
+    id: 'pet-activity-tracker',
+    slug: 'pet-activity-tracker',
+    name: 'Pet Activity Tracker',
+    shortDescription: 'Log walks, play sessions and active minutes with weekly totals.',
+    intro: 'Track your pet’s daily movement—walks, wand play, training or supervised floor time—saved privately in your browser with automatic weekly progress bars.',
+    group: 'grooming-activity',
+    primaryCategory: 'pet-exercise-activity-tools',
+    categories: ['pet-exercise-activity-tools', 'dog-care-tools', 'cat-care-tools', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'tracker',
+    icon: 'activity',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: false,
+    keywords: ['activity', 'log', 'minutes', 'walks', 'play', 'tracker', 'goal'],
+    status: 'published',
+    formulaNote: 'Sums logged session minutes against your customizable weekly activity goal.',
+    exampleSteps: ['Log a 25-min Morning Walk and 15-min Scent Game.', 'See total minutes, average session length and % toward weekly goal.'],
+    howToUse: ['Set your weekly minute goal.', 'Add each walk or play session with activity type and duration.', 'Review progress or copy weekly log.'],
+    safetyNotes: ['Rest immediately if your pet appears overly fatigued, stiff or reluctant to move.'],
+    faqs: [
+      { question: 'Are logged activities kept private?', answer: 'Yes. Everything is stored locally in your browser’s localStorage.' },
+    ],
+    relatedSlugs: ['dog-walking-planner', 'pet-exercise-planner', 'pet-weight-goal-tracker', 'dog-weight-tracker'],
+    seoTitle: 'Pet Activity Tracker – Log Walks & Play Minutes | RajPetBox',
+    seoDescription: 'Log pet walks, play sessions and weekly activity minutes privately in your browser on RajPetBox.',
+  },
+  {
+    id: 'pet-weight-goal-tracker',
+    slug: 'pet-weight-goal-tracker',
+    name: 'Pet Weight Goal Tracker',
+    shortDescription: 'Track gradual progress toward a veterinarian-set target weight.',
+    intro: 'Enter your pet’s starting weight, current weight and vet-recommended target weight to estimate safe gradual pacing and visualize completion progress.',
+    group: 'grooming-activity',
+    primaryCategory: 'pet-weight-growth-tools',
+    categories: ['pet-weight-growth-tools', 'pet-health-calculators', 'dog-care-tools', 'cat-care-tools'],
+    petTypes: ['dog', 'cat', 'all'],
+    toolType: 'tracker',
+    icon: 'target',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: true,
+    keywords: ['weight goal', 'target weight', 'weight loss', 'progress', 'weekly rate', 'vet'],
+    status: 'published',
+    formulaNote: 'Progress % = (Start − Current) ÷ (Start − Target) × 100. Typical conservative pacing estimate: 0.75%–1.5% body weight per week.',
+    exampleSteps: ['Dog starts at 22 kg, currently 20.8 kg, vet target 19 kg → 40% progress, ~10–18 weeks remaining at gradual pace.'],
+    howToUse: ['Choose species and unit (kg or lb).', 'Enter starting, current and veterinarian-provided target weight.', 'Review remaining difference, progress bar and conservative timeline range.'],
+    safetyNotes: ['Never design an aggressive weight-loss plan without a veterinarian—especially for cats, where rapid fasting risks hepatic lipidosis.'],
+    faqs: [
+      { question: 'What is a safe weekly weight-loss pace?', answer: 'Veterinarians commonly target around 0.5% to 2% of body weight per week for dogs, and even more gradual pacing for cats.' },
+    ],
+    relatedSlugs: ['dog-weight-tracker', 'cat-weight-tracker', 'pet-calorie-calculator', 'pet-treat-portion-calculator'],
+    seoTitle: 'Pet Weight Goal Tracker – Vet Target Progress | RajPetBox',
+    seoDescription: 'Track gradual pet weight progress and estimated pacing toward a vet-recommended target weight on RajPetBox.',
+  },
+
+  // ======================== FINANCE & PLANNING (26–30) ========================
+  {
+    id: 'pet-monthly-budget-calculator',
+    slug: 'pet-monthly-budget-calculator',
+    name: 'Pet Monthly Budget Calculator',
+    shortDescription: 'Break down monthly food, litter, grooming, vet savings and supply costs.',
+    intro: 'Organize recurring monthly pet expenses across 10 currencies with daily cost equivalents, category share bars and 12-month projections.',
+    group: 'finance-planning',
+    primaryCategory: 'pet-cost-budget-calculators',
+    categories: ['pet-cost-budget-calculators', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'calculator',
     icon: 'wallet',
-    featured: false,
-    isHealthTool: false,
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: false,
+    keywords: ['monthly budget', 'expense', 'pet cost', 'food', 'grooming', 'savings'],
     status: 'published',
-    formulaTitle: 'Monthly Recurring Budget & Category Share',
-    formulaExplanation:
-      'Total Monthly Cost = Sum of all entered monthly expense lines. Daily Cost = Total Monthly Cost ÷ 30.44 average days/month. Annualized Run Rate = Total Monthly Cost × 12. Each category’s share is (Category Amount ÷ Total Monthly Cost) × 100%.',
-    exampleTitle: 'Example: Monthly Dog Care Budget ($ USD)',
-    exampleSteps: [
-      'Food & Treats: $75, Preventive Care Savings: $30, Grooming: $45, Pet Insurance/Vet Reserve: $55, Supplies/Toys: $25.',
-      'Monthly Total: $230.00 (~$7.56/day).',
-      'Projected 12-Month Recurring Spend: $2,760.00.',
-    ],
-    howToUse: [
-      'Select your preferred currency (USD, INR, GBP, EUR, CAD, AUD).',
-      'Enter monthly amounts for food, supplies, preventive care, grooming, insurance/vet savings, toys, and boarding/walking.',
-      'Click Calculate to inspect total monthly spend, daily equivalent, and visual category breakdown.',
-      'Copy the formatted budget summary or reset inputs to compare scenarios.',
-    ],
-    safetyNotes: [
-      'Financial estimates depend on local veterinary fees, food brand pricing, pet size, and health needs.',
-      'Always consider setting aside a dedicated monthly emergency veterinary reserve alongside routine spending.',
-    ],
+    formulaNote: 'Monthly Total = sum of entered lines. Daily Cost = Monthly Total ÷ 30.44. Annualized = Monthly Total × 12.',
+    exampleSteps: ['Enter food, hygiene, grooming, insurance/reserve and toys.', 'Review total monthly cost, daily average and category bars.'],
+    howToUse: ['Pick your country currency (auto-matched if remembered).', 'Enter monthly estimates for each category.', 'Copy the budget summary anytime.'],
+    safetyNotes: ['Costs vary widely by city, pet size and health status; always keep a separate emergency vet buffer.'],
     faqs: [
-      {
-        question: 'Which expense usually makes up the largest share of monthly pet budgets?',
-        answer:
-          'For large dogs, food and daycare/grooming often lead monthly costs, while for cats and small dogs, quality food, litter, and veterinary/insurance savings typically form the core.',
-      },
-      {
-        question: 'Can I switch currencies?',
-        answer:
-          'Yes. You can budget directly in USD ($), INR (₹), EUR (€), GBP (£), CAD (C$), or AUD (A$).',
-      },
+      { question: 'Which currencies are supported?', answer: 'USD, INR, GBP, CAD, AUD, EUR, AED, SGD and JPY across all 10 RajPetBox countries.' },
     ],
-    relatedSlugs: [
-      'annual-pet-care-cost-calculator',
-      'pet-adoption-budget-calculator',
-      'dog-food-quantity-calculator',
-      'cat-food-quantity-calculator',
-    ],
-    seoTitle: 'Monthly Pet Expense Calculator – Pet Budget Planner | RajPetBox',
-    seoDescription:
-      'Calculate your monthly dog or cat care budget across food, grooming, supplies, and vet savings with visual category breakdowns on RajPetBox.',
+    relatedSlugs: ['pet-annual-expense-calculator', 'pet-adoption-cost-calculator', 'pet-food-cost-calculator', 'pet-insurance-budget-estimator'],
+    seoTitle: 'Pet Monthly Budget Calculator (10 Currencies) | RajPetBox',
+    seoDescription: 'Estimate recurring monthly dog, cat and small pet expenses with visual breakdowns on RajPetBox.',
   },
   {
-    id: 'annual-pet-care-cost-calculator',
-    slug: 'annual-pet-care-cost-calculator',
-    name: 'Annual Pet Care Cost Calculator',
-    shortDescription:
-      'Project total yearly pet ownership costs combining monthly bills, annual vet exams, dental care, travel, and emergency reserves.',
-    intro:
-      'Monthly bills tell only part of the story—annual checkups, dental cleanings, licensing, seasonal boarding, and emergency reserves add up over a year. Plan a complete 12-month and multi-year pet care budget.',
-    primaryCategory: 'pet-expenses',
-    categories: ['pet-expenses'],
-    group: 'expense-management',
+    id: 'pet-annual-expense-calculator',
+    slug: 'pet-annual-expense-calculator',
+    name: 'Pet Annual Expense Calculator',
+    shortDescription: 'Project yearly ownership costs, sinking funds and 5-year totals.',
+    intro: 'Combine monthly recurring bills with annual checkups, dental reserves, travel boarding and emergency savings for multi-pet households.',
+    group: 'finance-planning',
+    primaryCategory: 'pet-cost-budget-calculators',
+    categories: ['pet-cost-budget-calculators', 'pet-adoption-planning-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'calculator',
     icon: 'calculator',
-    featured: false,
-    isHealthTool: false,
+    popular: false,
+    recentlyAdded: false,
+    isHealthEstimate: false,
+    keywords: ['annual expense', 'yearly cost', 'sinking fund', '5 year', 'multi-pet'],
     status: 'published',
-    formulaTitle: 'Annualized & Lifetime Ownership Projection',
-    formulaExplanation:
-      'Total Annual Cost = ((Monthly Recurring × 12) + Annual One-Time Care + Emergency Reserve) × Number of Pets (or household totals as entered). Recommended Monthly Sinking Fund = Total Annual Cost ÷ 12. Multi-year estimates project 5-year and 10-year cumulative care totals.',
-    exampleTitle: 'Example: Single Adult Dog Annual Care Plan',
-    exampleSteps: [
-      'Monthly Recurring (food, supplies, grooming, insurance): $180/mo × 12 = $2,160.',
-      'Annual Vet Exam, Vaccines & Dental Reserve: $650.',
-      'Seasonal Boarding/Travel & Licensing: $350; Emergency Buffer: $500.',
-      'Total Annual Cost: $3,660 (~$305/month sinking fund; ~$18,300 over 5 years).',
-    ],
-    howToUse: [
-      'Choose your currency and number of pets.',
-      'Enter average monthly recurring costs (per pet) and annual once-a-year care items.',
-      'Include an annual emergency veterinary reserve target.',
-      'Review yearly total, monthly sinking-fund target, and 5-year / 10-year projections.',
-    ],
-    safetyNotes: [
-      'Annual projections do not account for future inflation or unexpected major medical procedures.',
-      'Senior pets often require semi-annual lab work and specialized care; consider increasing your annual wellness reserve as pets age.',
-    ],
+    formulaNote: 'Annual Total = ((Monthly × 12) + Yearly One-Time Items + Emergency Fund) × Number of Pets. Monthly Sinking Fund = Annual ÷ 12.',
+    exampleSteps: ['1 pet at $175/mo + $990 yearly care + $500 emergency = $3,590/yr (~$299/mo sinking fund).'],
+    howToUse: ['Choose currency and pet count.', 'Enter monthly recurring and annual reserve amounts.', 'Review 1-year, 5-year and 10-year projections.'],
+    safetyNotes: ['Does not forecast future inflation or unexpected major surgeries.'],
     faqs: [
-      {
-        question: 'What is a pet care sinking fund?',
-        answer:
-          'A sinking fund means dividing your full annual cost (including yearly vet visits and emergencies) by 12 and setting that fixed amount aside each month so large bills never catch you off guard.',
-      },
-      {
-        question: 'Does this calculator support multi-pet households?',
-        answer:
-          'Yes. Enter your pet count to view both per-pet and full-household annual totals automatically.',
-      },
+      { question: 'What is a monthly pet sinking fund?', answer: 'Setting aside 1/12th of your full yearly estimate each month prevents surprise vet or boarding bills.' },
     ],
-    relatedSlugs: [
-      'monthly-pet-expense-calculator',
-      'pet-adoption-budget-calculator',
-      'pet-vaccination-schedule-planner',
-      'pet-travel-checklist-generator',
-    ],
-    seoTitle: 'Annual Pet Care Cost Calculator – Yearly Pet Budget | RajPetBox',
-    seoDescription:
-      'Estimate total yearly pet care costs, monthly sinking-fund targets, and 5-year ownership projections with the free RajPetBox Annual Pet Care Cost Calculator.',
+    relatedSlugs: ['pet-monthly-budget-calculator', 'pet-insurance-budget-estimator', 'pet-adoption-cost-calculator', 'pet-vet-visit-planner'],
+    seoTitle: 'Pet Annual Expense Calculator – Yearly Cost Planner | RajPetBox',
+    seoDescription: 'Project annual pet care budgets, monthly sinking funds and 5-year ownership costs on RajPetBox.',
   },
   {
-    id: 'pet-adoption-budget-calculator',
-    slug: 'pet-adoption-budget-calculator',
-    name: 'Pet Adoption Budget Calculator',
-    shortDescription:
-      'Plan upfront adoption fees, starter gear, initial veterinary exams, pet-proofing, and first-year ownership costs before bringing a pet home.',
-    intro:
-      'Bringing a new dog or cat home is exciting—and upfront startup expenses add up quickly. Itemize adoption fees, initial vet visits, essential gear, and first-month supplies so you feel financially prepared on Day 1.',
-    primaryCategory: 'pet-expenses',
-    categories: ['pet-expenses', 'pet-planning'],
-    group: 'expense-management',
+    id: 'pet-adoption-cost-calculator',
+    slug: 'pet-adoption-cost-calculator',
+    name: 'Pet Adoption Cost Calculator',
+    shortDescription: 'Plan Day-1 adoption fees, starter gear, vet checkups and Year-1 total.',
+    intro: 'Prepare financially before welcoming a new dog, cat or small pet home with editable presets for adoption fees, gear, pet-proofing and ongoing monthly care.',
+    group: 'finance-planning',
+    primaryCategory: 'pet-adoption-planning-tools',
+    categories: ['pet-adoption-planning-tools', 'pet-cost-budget-calculators', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'calculator',
     icon: 'home',
-    featured: false,
-    isHealthTool: false,
+    popular: false,
+    recentlyAdded: false,
+    isHealthEstimate: false,
+    keywords: ['adoption cost', 'new puppy', 'new cat', 'starter kit', 'first year', 'budget'],
     status: 'published',
-    formulaTitle: 'Day-1 Startup & First-Year Ownership Model',
-    formulaExplanation:
-      'Day-1 Startup Total = Adoption/Rescue Fee + Initial Vet & Preventive Setup + Essential Starter Gear + Training/Pet-Proofing + Starter Emergency Fund. Estimated Year-1 Total = Day-1 Startup Total + (Estimated Monthly Ongoing Care × 12).',
-    exampleTitle: 'Example: Adopting a Shelter Dog',
-    exampleSteps: [
-      'Adoption Fee: $200; Initial Vet Check & Microchip/Preventives: $220.',
-      'Starter Gear (crate, bed, bowls, leash/harness, ID tag, grooming): $260.',
-      'Training/Pet-Proofing: $150; First-Month Food & Emergency Buffer: $420.',
-      'Day-1 Startup Total: $1,250. With $180/mo ongoing care, Estimated Year-1 Total = $3,410.',
-    ],
-    howToUse: [
-      'Select your currency and pet type preset (Dog or Cat starter values, fully editable).',
-      'Customize each one-time adoption and starter gear category to match local prices.',
-      'Enter an estimated monthly ongoing cost to project full Year-1 ownership.',
-      'Copy the itemized startup budget to use as your pre-adoption shopping checklist.',
-    ],
-    safetyNotes: [
-      'Check what your shelter or rescue already includes (many shelters include spay/neuter, microchipping, and initial vaccinations in the adoption fee).',
-      'Always budget an initial wellness exam with your local veterinarian shortly after adoption.',
-    ],
+    formulaNote: 'Day-1 Startup = sum of one-time adoption & starter items. Year-1 Total = Day-1 Startup + (Monthly Ongoing × 12).',
+    exampleSteps: ['Pick Dog, Cat or Small Pet preset.', 'Adjust local fees and gear prices.', 'Review Day-1 upfront cash needed and full Year-1 total.'],
+    howToUse: ['Select your currency and pet preset.', 'Customize every line item to match your shelter and store prices.', 'Copy the itemized shopping budget.'],
+    safetyNotes: ['Ask your rescue/shelter which exams, microchipping or vaccines are already included in the adoption fee.'],
     faqs: [
-      {
-        question: 'Why is the first year of pet ownership usually the most expensive?',
-        answer:
-          'Year 1 combines one-time startup costs (adoption fees, crate/carrier, bed, bowls, training, pet-proofing, initial veterinary setup) with 12 months of recurring care.',
-      },
-      {
-        question: 'Are the pre-filled values fixed?',
-        answer:
-          'No—every line item is fully editable so you can tailor estimates to your city, currency, and shelter fees.',
-      },
+      { question: 'Why is Year 1 more expensive than later years?', answer: 'Because Year 1 combines upfront starter gear and setup expenses with 12 months of recurring care.' },
     ],
-    relatedSlugs: [
-      'monthly-pet-expense-calculator',
-      'annual-pet-care-cost-calculator',
-      'pet-feeding-schedule-planner',
-      'pet-vaccination-schedule-planner',
-    ],
-    seoTitle: 'Pet Adoption Budget Calculator – First-Year Cost Planner | RajPetBox',
-    seoDescription:
-      'Estimate Day-1 pet adoption costs, starter gear, initial vet exams, and first-year ownership expenses with the free RajPetBox Adoption Budget Calculator.',
+    relatedSlugs: ['pet-monthly-budget-calculator', 'pet-annual-expense-calculator', 'pet-health-record-organizer', 'pet-vet-visit-planner'],
+    seoTitle: 'Pet Adoption Cost Calculator – Year-1 Planner | RajPetBox',
+    seoDescription: 'Estimate Day-1 pet adoption fees, starter gear and first-year ownership costs across 10 currencies on RajPetBox.',
   },
   {
-    id: 'pet-vaccination-schedule-planner',
-    slug: 'pet-vaccination-schedule-planner',
-    name: 'Pet Vaccination Schedule Planner',
-    shortDescription:
-      'Organize veterinarian-recorded vaccines, due dates, clinic notes, and renewal countdowns privately in your browser.',
-    intro:
-      'Keep your pet’s official vaccination history neatly organized in one place. Enter the vaccines, administration dates, and next due dates provided on your veterinarian’s certificate to track upcoming renewals without losing paperwork.',
-    primaryCategory: 'pet-planning',
-    categories: ['pet-planning', 'pet-health', 'dog-care', 'cat-care'],
-    group: 'expense-management',
-    icon: 'shield-check',
-    featured: false,
-    isHealthTool: true,
+    id: 'pet-insurance-budget-estimator',
+    slug: 'pet-insurance-budget-estimator',
+    name: 'Pet Insurance Budget Estimator',
+    shortDescription: 'Compare monthly insurance premiums + deductible vs. self-insured savings.',
+    intro: 'Evaluate potential annual out-of-pocket spending under a pet insurance policy versus setting aside money into a dedicated self-funded emergency account.',
+    group: 'finance-planning',
+    primaryCategory: 'pet-cost-budget-calculators',
+    categories: ['pet-cost-budget-calculators', 'pet-adoption-planning-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'calculator',
+    icon: 'shield-plus',
+    popular: false,
+    recentlyAdded: true,
+    isHealthEstimate: false,
+    keywords: ['insurance', 'deductible', 'reimbursement', 'vet bill', 'premium', 'savings'],
     status: 'published',
-    formulaTitle: 'Vet-Certificate Due-Date Countdown Tracker',
-    formulaExplanation:
-      'This organizer strictly uses the exact vaccine names, administered dates, and next due dates you transcribe from your licensed veterinarian’s records. Days Remaining = Next Due Date − Today’s Date, categorizing entries as Up to Date (>30 days), Due Soon (0–30 days), or Past Due (<0 days).',
-    exampleTitle: 'Example: Logging a Vet-Issued Renewal Certificate',
-    exampleSteps: [
-      'Enter Pet Name, Species, and Veterinary Clinic contact.',
-      'Add a record from your certificate: Vaccine Name (e.g., "Rabies — per vet certificate"), Date Given, and Next Due Date specified by your vet.',
-      'Review countdown badges and copy the clean summary before boarding, grooming, or travel.',
-    ],
-    howToUse: [
-      'Enter your pet’s name, species, and your veterinary clinic name.',
-      'Open your official veterinary vaccination certificate and enter each vaccine name, date given, and the next due date assigned by your veterinarian.',
-      'Click Add Record to save locally in your browser and automatically sort by upcoming renewal date.',
-      'Use Copy Vet Record Summary whenever you need a quick reference for travel or boarding.',
-    ],
-    safetyNotes: [
-      'RajPetBox does NOT invent, recommend, or prescribe vaccination schedules or intervals.',
-      'Core and non-core vaccines depend on your country, local laws, regional disease risks, age, and health status—always follow your licensed veterinarian’s official vaccination protocol.',
-      'Keep official signed veterinary certificates for travel, boarding, and municipal licensing.',
-    ],
+    formulaNote: 'Simulated Insured Total = (Premium × 12) + Min(Vet Bill, Deductible) + Max(0, Vet Bill − Deductible) × (1 − Reimbursement%).',
+    exampleSteps: ['Compare $45/mo premium ($250 deductible, 80% coverage) on a $1,800 unexpected vet bill vs. paying $1,800 from savings.'],
+    howToUse: ['Enter your currency and a realistic quote’s monthly premium, deductible and reimbursement %.', 'Test a hypothetical annual vet bill scenario.', 'Compare Insured Cost vs. Self-Insured Cost clearly.'],
+    safetyNotes: ['Educational math comparison only—not financial or insurance advice. Read policy exclusions, waiting periods and annual limits carefully.'],
     faqs: [
-      {
-        question: 'Why doesn’t this planner auto-generate a vaccine schedule for my pet?',
-        answer:
-          'Vaccination protocols vary significantly by region, local rabies laws, lifestyle risks, vaccine manufacturer duration (1-year vs. 3-year), and individual health. Only your licensed veterinarian should set vaccine intervals.',
-      },
-      {
-        question: 'Are my pet’s vaccination records private?',
-        answer:
-          'Yes. Everything you log stays strictly in your own browser’s local storage and is never transmitted to any server.',
-      },
+      { question: 'Does this pull live insurance quotes?', answer: 'No. It strictly compares numbers you enter from your own quotes or savings plan.' },
     ],
-    relatedSlugs: [
-      'pet-medication-schedule-reminder',
-      'pet-travel-checklist-generator',
-      'annual-pet-care-cost-calculator',
-      'pet-weight-tracker',
-    ],
-    seoTitle: 'Pet Vaccination Schedule Planner – Vet Record Organizer | RajPetBox',
-    seoDescription:
-      'Organize veterinarian-issued pet vaccination records, due-date countdowns, and clinic notes privately in your browser with RajPetBox.',
+    relatedSlugs: ['pet-annual-expense-calculator', 'pet-monthly-budget-calculator', 'pet-vet-visit-planner', 'pet-adoption-cost-calculator'],
+    seoTitle: 'Pet Insurance Budget Estimator | RajPetBox',
+    seoDescription: 'Compare pet insurance premiums, deductibles and reimbursement math against self-funded vet savings on RajPetBox.',
   },
   {
-    id: 'pet-medication-schedule-reminder',
-    slug: 'pet-medication-schedule-reminder',
-    name: 'Pet Medication Schedule Reminder',
-    shortDescription:
-      'Organize vet-prescribed medication instructions into a daily check-off schedule and caregiver handoff sheet.',
-    intro:
-      'When your veterinarian prescribes medication, staying consistent with timing and tracking whether a dose has already been given helps avoid missed or accidental double doses. Enter your veterinarian’s exact label instructions to generate a clear daily checklist.',
-    primaryCategory: 'pet-planning',
-    categories: ['pet-planning', 'pet-health'],
-    group: 'expense-management',
-    icon: 'pill',
-    featured: false,
-    isHealthTool: true,
-    status: 'published',
-    formulaTitle: 'Vet-Instruction Daily Administration Timetable',
-    formulaExplanation:
-      'Based solely on the medication name, vet-prescribed dose instructions, start time, and daily frequency you copy from your prescription label, the planner calculates evenly spaced daily administration times (e.g., every 12 hours for twice daily, every 8 hours for three times daily) and tracks today’s completed check-offs locally.',
-    exampleTitle: 'Example: Twice-Daily Prescription Logged from Vet Label',
-    exampleSteps: [
-      'Enter Pet Name, Medication Name, and exact Vet-Prescribed Instructions from the bottle.',
-      'Select Frequency: Twice daily (every 12 hours); First Dose Time: 08:00; Course Length: 10 days.',
-      'Planner generates 08:00 and 20:00 daily slots with interactive "Given Today" check-offs.',
-    ],
-    howToUse: [
-      'Read the exact instructions printed on your veterinarian’s prescription label.',
-      'Enter the pet’s name, medication name, vet-prescribed dose text, frequency, start time, and food note.',
-      'Click Add Medication to build your daily administration checklist stored locally in your browser.',
-      'Check off each slot as doses are given today, and copy the caregiver summary if someone else is helping.',
-    ],
-    safetyNotes: [
-      'RajPetBox never prescribes medications or calculates drug dosages.',
-      'Always copy instructions verbatim from your veterinarian’s prescription label, and never change a dose, stop a course early, or give human medication without veterinary approval.',
-      'If you miss a dose or suspect an accidental double dose, contact your prescribing veterinarian immediately.',
-    ],
-    faqs: [
-      {
-        question: 'Does this tool calculate medication dosages by pet weight?',
-        answer:
-          'No. Calculating drug dosages requires a licensed veterinary examination and prescription. This tool strictly organizes the exact instructions your veterinarian provides.',
-      },
-      {
-        question: 'How does the daily check-off work for multi-person households?',
-        answer:
-          'Check off each timed slot immediately after administering the medication on your shared household device, and use "Reset Today’s Checkboxes" each morning (or automatically on a new calendar day).',
-      },
-    ],
-    relatedSlugs: [
-      'pet-vaccination-schedule-planner',
-      'pet-feeding-schedule-planner',
-      'pet-travel-checklist-generator',
-      'pet-weight-tracker',
-    ],
-    seoTitle: 'Pet Medication Schedule Reminder – Vet Instruction Planner | RajPetBox',
-    seoDescription:
-      'Organize veterinarian-prescribed pet medications into a clear daily timetable with dose check-offs and caregiver summaries on RajPetBox.',
-  },
-  {
-    id: 'pet-travel-checklist-generator',
-    slug: 'pet-travel-checklist-generator',
-    name: 'Pet Travel Checklist Generator',
-    shortDescription:
-      'Generate a customized packing and safety checklist for dog or cat road trips, flights, and overnight hotel stays.',
-    intro:
-      'Take the stress out of traveling with pets. Select your pet type, travel mode, trip duration, climate, and special needs to generate a practical, interactive packing checklist saved right in your browser.',
-    primaryCategory: 'pet-travel',
-    categories: ['pet-travel', 'pet-planning', 'dog-care', 'cat-care'],
-    group: 'expense-management',
+    id: 'pet-travel-checklist-planner',
+    slug: 'pet-travel-checklist-planner',
+    name: 'Pet Travel Checklist Planner',
+    shortDescription: 'Generate custom road-trip, flight or hotel packing checklists with progress.',
+    intro: 'Pack calmly for dogs, cats or small pets with tailored lists based on transport mode, trip duration, climate and medication or comfort needs.',
+    group: 'finance-planning',
+    primaryCategory: 'pet-adoption-planning-tools',
+    categories: ['pet-adoption-planning-tools', 'pet-records-management-tools', 'small-pet-care-tools'],
+    petTypes: ['dog', 'cat', 'small-pet', 'all'],
+    toolType: 'checklist',
     icon: 'luggage',
-    featured: false,
-    isHealthTool: false,
+    popular: true,
+    recentlyAdded: false,
+    isHealthEstimate: false,
+    keywords: ['travel', 'packing', 'checklist', 'road trip', 'flight', 'hotel', 'carrier'],
     status: 'published',
-    formulaTitle: 'Condition-Driven Travel Packing Matrix',
-    formulaExplanation:
-      'Combines core universal pet travel essentials (identification, vet contact, food + 2-day buffer, collapsible bowls, waste supplies) with dynamic modules triggered by species (dog/cat), transport mode (car restraint vs. airline-approved carrier & health certificate check), climate gear, trip length, and medication/comfort flags.',
-    exampleTitle: 'Example: 4-Day Dog Road Trip in Warm Weather',
-    exampleSteps: [
-      'Select Species: Dog; Mode: Car Road Trip; Duration: 4 days; Climate: Warm.',
-      'Generator recommends 6 days of pre-measured food (4 days + 2-day buffer), crash-tested harness/crate, shade/cooling supplies, bottled water, and vet records.',
-      'Check off items as you pack, add custom items, and copy your list.',
-    ],
-    howToUse: [
-      'Select Dog, Cat, or Both, then pick Car Road Trip, Airline Flight, or Overnight Hotel Stay.',
-      'Set your trip length in days, expected climate, and any special needs (medications, motion sensitivity, puppy/senior).',
-      'Click Generate Checklist to customize your packing list.',
-      'Check off items as you pack, add custom items if needed, and copy the checklist.',
-    ],
-    safetyNotes: [
-      'For air travel or interstate/international crossings, verify airline carrier dimensions and official veterinary health certificate timelines well in advance.',
-      'Never leave a pet unattended inside a parked vehicle—interior temperatures can become life-threatening within minutes.',
-    ],
+    formulaNote: 'Combines universal essentials (food + 2-day buffer, ID, vet contacts) with dynamic modules for species, transport mode, climate and meds.',
+    exampleSteps: ['Select Dog, Car Road Trip, 4 days, Warm climate.', 'Generates 6-day food buffer, seatbelt harness, cooling gear and packing progress bar.'],
+    howToUse: ['Pick traveling pet type, transport mode, days and climate.', 'Check off special needs and click Generate Checklist.', 'Add custom items and track packing progress live.'],
+    safetyNotes: ['Verify carrier rules and official health-certificate deadlines directly with your airline or destination authorities.', 'Never leave any pet unattended in a parked car.'],
     faqs: [
-      {
-        question: 'Why does the checklist recommend packing 2 extra days of food?',
-        answer:
-          'Travel delays, detours, or weather disruptions can extend a trip unexpectedly. Carrying at least 2 extra days of your pet’s usual diet helps prevent sudden food changes and upset stomachs.',
-      },
-      {
-        question: 'Can I add my own custom packing items?',
-        answer:
-          'Yes. You can add custom items to your generated checklist and your check-off progress persists automatically in your browser.',
-      },
+      { question: 'Why pack 2 extra days of food?', answer: 'Delays or weather changes happen; extra familiar food avoids sudden diet changes during travel.' },
     ],
-    relatedSlugs: [
-      'pet-vaccination-schedule-planner',
-      'pet-medication-schedule-reminder',
-      'pet-water-intake-estimator',
-      'pet-feeding-schedule-planner',
-    ],
-    seoTitle: 'Pet Travel Checklist Generator – Road Trip & Flight Packing | RajPetBox',
-    seoDescription:
-      'Generate a tailored dog and cat travel packing checklist for road trips, flights, and hotel stays with interactive progress tracking on RajPetBox.',
+    relatedSlugs: ['pet-vaccination-tracker', 'pet-medication-schedule-planner', 'pet-water-intake-estimator', 'pet-vet-visit-planner'],
+    seoTitle: 'Pet Travel Checklist Planner – Trip Packing | RajPetBox',
+    seoDescription: 'Generate customized dog, cat and small pet packing checklists for car trips, flights and hotel stays on RajPetBox.',
   },
 ];
 
 export function getPublishedTools(): ToolMeta[] {
-  return TOOLS.filter((tool) => tool.status === 'published');
+  return TOOLS.filter((t) => t.status === 'published');
 }
 
 export function getToolBySlug(slug: string): ToolMeta | undefined {
-  return TOOLS.find((tool) => tool.slug === slug);
+  return TOOLS.find((t) => t.slug === slug.toLowerCase());
 }
 
 export function getToolsByCategory(categorySlug: CategorySlug): ToolMeta[] {
-  return TOOLS.filter(
-    (tool) => tool.status === 'published' && tool.categories.includes(categorySlug)
-  );
+  return TOOLS.filter((t) => t.status === 'published' && t.categories.includes(categorySlug));
 }
 
-export function getFeaturedTools(): ToolMeta[] {
-  return TOOLS.filter((tool) => tool.status === 'published' && tool.featured);
+export function getPopularTools(): ToolMeta[] {
+  return TOOLS.filter((t) => t.status === 'published' && t.popular);
+}
+
+export function getRecentlyAddedTools(): ToolMeta[] {
+  return TOOLS.filter((t) => t.status === 'published' && t.recentlyAdded);
 }
