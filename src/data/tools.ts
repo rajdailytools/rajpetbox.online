@@ -1,4 +1,4 @@
-import { CategorySlug } from './categories';
+import type { CategorySlug } from './categories.ts';
 
 export type PetTypeTag = 'dog' | 'cat' | 'small-pet' | 'all';
 export type ToolTypeTag = 'calculator' | 'tracker' | 'planner' | 'organizer' | 'checklist';

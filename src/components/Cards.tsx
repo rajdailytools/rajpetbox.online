@@ -279,7 +279,7 @@ export function CountryCard({
   return (
     <button
       type="button"
-      onClick={() => onNavigate(`/country/${country.slug}/`)}
+      onClick={() => onNavigate(`/country/${country.slug}`)}
       className={`group relative flex flex-col items-center justify-center text-center bg-white border transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
         isRemembered
           ? 'border-[#8B2F72] ring-2 ring-[#FCE7F3] shadow-[0_6px_18px_rgba(139,47,114,0.16)]'

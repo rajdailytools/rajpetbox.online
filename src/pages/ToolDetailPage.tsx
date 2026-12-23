@@ -87,7 +87,7 @@ export function ToolDetailPage({
               {rememberedCountry && (
                 <button
                   type="button"
-                  onClick={() => onNavigate(`/country/${rememberedCountry.slug}/`)}
+                  onClick={() => onNavigate(`/country/${rememberedCountry.slug}`)}
                   className="px-2.5 py-0.5 rounded-full bg-[#F3E8FF] border border-[#DFC6F2] text-[#581C4D] text-[10.5px] font-bold cursor-pointer"
                 >
                   {rememberedCountry.flag} {rememberedCountry.currency} · {rememberedCountry.weightUnit}

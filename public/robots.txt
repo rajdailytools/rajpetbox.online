@@ -1,0 +1,11 @@
+# RajPetBox Robots.txt — https://rajpetbox.online
+# A RajToolBox Network Website (Tools-Only Platform)
+
+User-agent: *
+Allow: /
+Disallow: /drafts/
+Disallow: /search
+Disallow: /articles
+Disallow: /*?*
+
+Sitemap: https://rajpetbox.online/sitemap.xml

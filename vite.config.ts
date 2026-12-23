@@ -1,11 +1,14 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import { writeSeoFiles } from './scripts/seoGenerator';
+import { writeSeoFiles } from './scripts/seoGenerator.ts';
 
-export default defineConfig(() => {
+const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig(({ command }) => {
   return {
     base: '/',
     build: {
@@ -15,32 +18,30 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Automatically generates sitemap.xml and robots.txt from actual published routes on build & dev startup
+      // Automatically generates sitemap.xml and robots.txt from actual published routes
       {
         name: 'generate-rajpetbox-seo',
         buildStart(): void {
-          writeSeoFiles([path.resolve(__dirname, 'public')]);
+          if (command === 'serve') {
+            writeSeoFiles([path.resolve(ROOT_DIR, 'public')]);
+          }
         },
         closeBundle(error?: Error): void {
           if (error) return;
-          const distDir = path.resolve(__dirname, 'dist');
+          const distDir = path.resolve(ROOT_DIR, 'dist');
           if (fs.existsSync(distDir)) {
             writeSeoFiles([distDir]);
           }
         },
       },
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into dist/ so root-relative image URLs resolve in production builds
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          if (error) return;
+          const distDir = path.resolve(ROOT_DIR, 'dist');
+          const srcAssets = path.resolve(ROOT_DIR, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
@@ -50,14 +51,12 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(ROOT_DIR, '.'),
       },
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };

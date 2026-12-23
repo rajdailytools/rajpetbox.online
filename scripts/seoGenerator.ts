@@ -53,9 +53,9 @@ export function buildSitemapXml(): string {
     add(`/tools/${tool.slug}`, 'monthly', '0.9');
   }
 
-  // 4. Country pages (10)
+  // 4. Country pages (10) — no trailing slash to match vercel.json trailingSlash: false
   for (const country of COUNTRIES) {
-    add(`/country/${country.slug}`, 'monthly', '0.75', true);
+    add(`/country/${country.slug}`, 'monthly', '0.75', false);
   }
 
   // 5. Public informational pages

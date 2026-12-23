@@ -34,8 +34,14 @@ function readLocation(): string {
   return `${window.location.pathname}${window.location.search}`;
 }
 
-function updateSeoHead(title: string, description: string, canonicalPath: string) {
+function updateSeoHead(
+  title: string,
+  description: string,
+  canonicalPath: string,
+  noIndex = false
+) {
   document.title = title;
+  const fullUrl = `${SITE_ORIGIN}${canonicalPath}`;
 
   const setMeta = (selector: string, content: string) => {
     let el = document.querySelector(selector);
@@ -54,6 +60,8 @@ function updateSeoHead(title: string, description: string, canonicalPath: string
   };
 
   setMeta('meta[name="description"]', description);
+  setMeta('meta[name="robots"]', noIndex ? 'noindex, nofollow' : 'index, follow');
+  setMeta('meta[property="og:url"]', fullUrl);
   setMeta('meta[property="og:title"]', title);
   setMeta('meta[property="og:description"]', description);
 
@@ -63,7 +71,7 @@ function updateSeoHead(title: string, description: string, canonicalPath: string
     canonical.setAttribute('rel', 'canonical');
     document.head.appendChild(canonical);
   }
-  canonical.setAttribute('href', `${SITE_ORIGIN}${canonicalPath}`);
+  canonical.setAttribute('href', fullUrl);
 }
 
 function NotFoundView({ onNavigate }: { onNavigate: (path: string) => void }) {
@@ -189,6 +197,7 @@ export default function App() {
   let seoDesc =
     'Calculate, plan and manage your pet’s health, diet, weight, age, grooming and daily care with 30 free interactive pet care tools on RajPetBox.';
   let canonicalPath = pathname;
+  let noIndex = false;
 
   if (pathname === '/') {
     pageNode = (
@@ -234,6 +243,7 @@ export default function App() {
     } else {
       seoTitle = 'Tool Not Found | RajPetBox';
       seoDesc = 'The requested pet care tool could not be found on RajPetBox.';
+      noIndex = true;
       pageNode = <NotFoundView onNavigate={navigate} />;
     }
   } else if (pathname === '/categories') {
@@ -259,6 +269,7 @@ export default function App() {
     } else {
       seoTitle = 'Category Not Found | RajPetBox';
       seoDesc = 'The requested category could not be found on RajPetBox.';
+      noIndex = true;
       pageNode = <NotFoundView onNavigate={navigate} />;
     }
   } else if (pathname === '/countries') {
@@ -278,7 +289,7 @@ export default function App() {
     if (country) {
       seoTitle = country.seoTitle;
       seoDesc = country.seoDescription;
-      canonicalPath = `/country/${country.slug}/`;
+      canonicalPath = `/country/${country.slug}`;
       pageNode = (
         <CountryPage
           country={country}
@@ -292,6 +303,7 @@ export default function App() {
     } else {
       seoTitle = 'Country Not Found | RajPetBox';
       seoDesc = 'The requested country page could not be found on RajPetBox.';
+      noIndex = true;
       pageNode = <NotFoundView onNavigate={navigate} />;
     }
   } else if (pathname === '/saved') {
@@ -324,12 +336,13 @@ export default function App() {
     // True in-app 404 for unknown paths (including removed /articles routes)
     seoTitle = 'Page Not Found (404) | RajPetBox';
     seoDesc = 'The page you requested does not exist on RajPetBox.';
+    noIndex = true;
     pageNode = <NotFoundView onNavigate={navigate} />;
   }
 
   useEffect(() => {
-    updateSeoHead(seoTitle, seoDesc, canonicalPath);
-  }, [seoTitle, seoDesc, canonicalPath]);
+    updateSeoHead(seoTitle, seoDesc, canonicalPath, noIndex);
+  }, [seoTitle, seoDesc, canonicalPath, noIndex]);
 
   return (
     <Layout

@@ -1,4 +1,4 @@
-import { CurrencyCode, WeightUnit } from '../utils/petCalculations';
+import type { CurrencyCode, WeightUnit } from '../utils/petCalculations.ts';
 
 export interface CountryMeta {
   slug: string;

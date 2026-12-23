@@ -237,7 +237,7 @@ export function Layout({
               {rememberedCountry && (
                 <button
                   type="button"
-                  onClick={() => onNavigate(`/country/${rememberedCountry.slug}/`)}
+                  onClick={() => onNavigate(`/country/${rememberedCountry.slug}`)}
                   className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E5C2E7] text-xs font-bold text-[#8B2F72] cursor-pointer"
                 >
                   <span>{rememberedCountry.flag}</span>
@@ -416,7 +416,7 @@ export function Layout({
                     <button
                       key={c.slug}
                       type="button"
-                      onClick={() => onNavigate(`/country/${c.slug}/`)}
+                      onClick={() => onNavigate(`/country/${c.slug}`)}
                       className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FFF8FC] border border-[#EDD5EE] hover:border-[#A64D91] text-xs font-semibold text-[#241525] cursor-pointer"
                     >
                       <span>{c.flag}</span>
